@@ -1,0 +1,762 @@
+/* ==========================================================
+                MR SCHEDULE PAGE
+========================================================== */
+
+.mr-schedule-page{
+    width:100%;
+}
+
+
+/* ==========================================================
+                PAGE HEADER
+========================================================== */
+
+.mr-schedule-header{
+    margin-bottom:25px;
+}
+
+.mr-schedule-kicker{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:#087f8c;
+    margin-bottom:7px;
+}
+
+.mr-schedule-title{
+    margin:0;
+    font-size:28px;
+    font-weight:700;
+    color:#1d2939;
+}
+
+.mr-schedule-subtitle{
+    margin:7px 0 0;
+    color:#667085;
+    font-size:14px;
+}
+
+
+/* ==========================================================
+                COMMON CARD
+========================================================== */
+
+.mr-hospital-card,
+.mr-form-card,
+.mr-table-card{
+    background:#ffffff;
+    border:1px solid #e4eaee;
+    border-radius:16px;
+    box-shadow:0 10px 35px rgba(16,42,51,0.07);
+    margin-bottom:22px;
+}
+
+
+/* ==========================================================
+                CARD HEADER
+========================================================== */
+
+.mr-card-header{
+    padding:22px 24px 18px;
+    border-bottom:1px solid #e4eaee;
+}
+
+.mr-card-header h2{
+    margin:0;
+    font-size:18px;
+    font-weight:700;
+    color:#1d2939;
+}
+
+.mr-card-header p{
+    margin:6px 0 0;
+    font-size:13px;
+    color:#667085;
+}
+
+
+/* ==========================================================
+                HOSPITAL SELECT
+========================================================== */
+
+.mr-form-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.mr-hospital-card .mr-form-group{
+    padding:22px 24px 24px;
+}
+
+.mr-form-group label{
+    font-size:13px;
+    font-weight:600;
+    color:#344054;
+}
+
+.mr-hospital-select{
+    width:100%;
+}
+
+
+/* ==========================================================
+                FORM GRID
+========================================================== */
+
+.mr-form-grid{
+    padding:24px;
+    display:grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap:20px;
+}
+
+.mr-form-grid .mr-form-group{
+    min-width:0;
+}
+
+
+/* ==========================================================
+                INPUT / SELECT
+========================================================== */
+
+.mr-form-group .hm-form-control{
+    width:100%;
+    height:46px;
+    padding:0 13px;
+
+    border:1px solid #d9e2e7;
+    border-radius:10px;
+
+    background:#ffffff;
+    color:#1d2939;
+
+    font-size:14px;
+
+    outline:none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.mr-form-group .hm-form-control:focus{
+    border-color:#087f8c;
+
+    box-shadow:
+        0 0 0 3px rgba(8,127,140,.10);
+}
+
+.mr-form-group .hm-form-control::placeholder{
+    color:#98a2b3;
+}
+
+
+/* ==========================================================
+                FORM ACTIONS
+========================================================== */
+
+.mr-form-actions{
+    padding:0 24px 24px;
+
+    display:flex;
+    justify-content:flex-end;
+}
+
+.mr-form-actions .hm-button{
+    min-height:44px;
+    padding:0 20px;
+
+    border:none;
+    border-radius:10px;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+
+/* ==========================================================
+                TABLE
+========================================================== */
+
+.mr-table-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+.mr-schedule-table{
+    width:100%;
+    min-width:1000px;
+    border-collapse:collapse;
+}
+
+.mr-schedule-table thead th{
+    padding:14px 15px;
+
+    background:#f7fafb;
+
+    border-bottom:1px solid #e4eaee;
+
+    color:#475467;
+
+    font-size:12px;
+    font-weight:700;
+
+    text-align:left;
+
+    white-space:nowrap;
+}
+
+.mr-schedule-table tbody td{
+    padding:15px;
+
+    border-bottom:1px solid #eef2f4;
+
+    color:#344054;
+
+    font-size:13px;
+
+    vertical-align:middle;
+}
+
+.mr-schedule-table tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.mr-schedule-table tbody tr:hover{
+    background:#fbfdfd;
+}
+
+
+/* ==========================================================
+                WEEK DAY BADGE
+========================================================== */
+
+.mr-day-badge{
+    display:inline-flex;
+    align-items:center;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#e8f7f8;
+    color:#05636d;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+
+/* ==========================================================
+                TIME
+========================================================== */
+
+.mr-time{
+    font-weight:600;
+    color:#344054;
+    white-space:nowrap;
+}
+
+
+/* ==========================================================
+                AUDIT INFO
+========================================================== */
+
+.mr-added-by{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.mr-added-by-name{
+    font-weight:600;
+    color:#344054;
+}
+
+.mr-added-by-id{
+    font-size:11px;
+    color:#98a2b3;
+}
+
+
+/* ==========================================================
+                ACTION BUTTONS
+========================================================== */
+
+.mr-action-group{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.mr-edit-btn,
+.mr-delete-btn{
+    height:34px;
+    padding:0 11px;
+
+    border-radius:8px;
+
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.mr-edit-btn{
+    border:1px solid #b8dfe2;
+    background:#f3fbfb;
+    color:#05636d;
+}
+
+.mr-edit-btn:hover{
+    background:#e8f7f8;
+    border-color:#087f8c;
+}
+
+.mr-delete-btn{
+    border:1px solid #f0c7ce;
+    background:#fff7f8;
+    color:#dc4c64;
+}
+
+.mr-delete-btn:hover{
+    background:#fdecef;
+    border-color:#dc4c64;
+}
+
+
+/* ==========================================================
+                EDIT ROW
+========================================================== */
+
+.mr-edit-input{
+    width:100%;
+    min-width:110px;
+
+    height:38px;
+
+    padding:0 10px;
+
+    border:1px solid #d9e2e7;
+    border-radius:8px;
+
+    outline:none;
+
+    color:#1d2939;
+    background:#ffffff;
+}
+
+.mr-edit-input:focus{
+    border-color:#087f8c;
+
+    box-shadow:
+        0 0 0 3px rgba(8,127,140,.08);
+}
+
+.mr-edit-select{
+    width:100%;
+    min-width:110px;
+
+    height:38px;
+
+    padding:0 8px;
+
+    border:1px solid #d9e2e7;
+    border-radius:8px;
+
+    outline:none;
+
+    background:#ffffff;
+    color:#1d2939;
+}
+
+.mr-edit-select:focus{
+    border-color:#087f8c;
+}
+
+
+/* ==========================================================
+                EDIT ACTIONS
+========================================================== */
+
+.mr-save-btn,
+.mr-cancel-edit-btn{
+    height:34px;
+
+    padding:0 10px;
+
+    border-radius:8px;
+
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.mr-save-btn{
+    border:1px solid #16a36a;
+    background:#16a36a;
+    color:#ffffff;
+}
+
+.mr-save-btn:hover{
+    background:#128957;
+}
+
+.mr-cancel-edit-btn{
+    border:1px solid #d9e2e7;
+    background:#ffffff;
+    color:#475467;
+}
+
+.mr-cancel-edit-btn:hover{
+    background:#f7fafb;
+}
+
+
+/* ==========================================================
+                EMPTY STATE
+========================================================== */
+
+.mr-empty-state{
+    padding:45px 20px;
+    text-align:center;
+}
+
+.mr-empty-icon{
+    width:52px;
+    height:52px;
+
+    margin:0 auto 14px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#e8f7f8;
+    color:#087f8c;
+
+    font-size:20px;
+}
+
+.mr-empty-state h3{
+    margin:0 0 6px;
+
+    color:#344054;
+
+    font-size:16px;
+}
+
+.mr-empty-state p{
+    margin:0;
+
+    color:#667085;
+
+    font-size:13px;
+}
+
+
+/* ==========================================================
+                MODAL
+========================================================== */
+
+.mr-modal{
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    z-index:9999;
+}
+
+.mr-modal.show{
+    display:flex;
+}
+
+.mr-modal-overlay{
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(16,42,51,.45);
+}
+
+.mr-modal-box{
+    position:relative;
+
+    width:min(430px, calc(100% - 30px));
+
+    padding:28px;
+
+    background:#ffffff;
+
+    border-radius:16px;
+
+    box-shadow:
+        0 20px 60px rgba(16,42,51,.20);
+
+    z-index:1;
+
+    text-align:center;
+}
+
+.mr-modal-icon{
+    width:52px;
+    height:52px;
+
+    margin:0 auto 15px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#fdecef;
+    color:#dc4c64;
+
+    font-size:19px;
+}
+
+.mr-modal-content h3{
+    margin:0;
+
+    font-size:18px;
+    color:#1d2939;
+}
+
+.mr-modal-content p{
+    margin:8px 0 0;
+
+    color:#667085;
+
+    font-size:13px;
+    line-height:1.6;
+}
+
+.mr-modal-actions{
+    margin-top:24px;
+
+    display:flex;
+    justify-content:center;
+
+    gap:10px;
+}
+
+.mr-modal-actions button{
+    min-width:100px;
+    height:40px;
+
+    border-radius:9px;
+
+    font-size:13px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.mr-modal-cancel{
+    border:1px solid #d9e2e7;
+    background:#ffffff;
+    color:#475467;
+}
+
+.mr-modal-delete{
+    border:1px solid #dc4c64;
+    background:#dc4c64;
+    color:#ffffff;
+}
+
+.mr-modal-delete:hover{
+    background:#c63e55;
+}
+
+
+/* ==========================================================
+                TOAST
+========================================================== */
+
+.mr-toast{
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    min-width:280px;
+
+    padding:13px 17px;
+
+    background:#ffffff;
+
+    border:1px solid #dce8e5;
+
+    border-radius:10px;
+
+    box-shadow:
+        0 10px 35px rgba(16,42,51,.14);
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#344054;
+
+    font-size:13px;
+    font-weight:600;
+
+    transform:
+        translateY(20px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease;
+
+    z-index:10000;
+}
+
+.mr-toast.show{
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+.mr-toast i{
+    color:#16a36a;
+    font-size:17px;
+}
+
+
+/* ==========================================================
+                RESPONSIVE
+========================================================== */
+
+@media(max-width:900px){
+
+    .mr-form-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .mr-schedule-title{
+        font-size:24px;
+    }
+
+    .mr-card-header{
+        padding:18px;
+    }
+
+    .mr-hospital-card .mr-form-group,
+    .mr-form-grid{
+        padding-left:18px;
+        padding-right:18px;
+    }
+
+    .mr-form-actions{
+        padding-left:18px;
+        padding-right:18px;
+    }
+
+    .mr-toast{
+        left:15px;
+        right:15px;
+        bottom:15px;
+        min-width:0;
+    }
+
+}
+/* ==========================================================
+                DELETED RECORD
+========================================================== */
+
+.mr-schedule-table tbody tr.mr-deleted-row{
+    background:#fff5f5;
+}
+
+.mr-schedule-table tbody tr.mr-deleted-row:hover{
+    background:#fff1f1;
+}
+
+.mr-schedule-table tbody tr.mr-deleted-row td{
+    color:#9f1d2d;
+    border-bottom-color:#f3d4d8;
+}
+
+
+/* Deleted badge */
+
+.mr-deleted-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#fdecef;
+    color:#dc4c64;
+
+    font-size:11px;
+    font-weight:700;
+}
+
+
+/* Deleted audit information */
+
+.mr-deleted-by{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.mr-deleted-by-title{
+    font-size:12px;
+    font-weight:700;
+    color:#dc4c64;
+}
+
+.mr-deleted-by-id{
+    font-size:11px;
+    color:#9f1d2d;
+}
+
+
+/* Deleted date */
+
+.mr-deleted-date{
+    font-size:11px;
+    color:#98a2b3;
+}

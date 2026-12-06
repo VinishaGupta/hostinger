@@ -1,0 +1,453 @@
+/* =========================================
+   BOOKING DURATION
+========================================= */
+
+.bd-page {
+    padding: 28px;
+}
+
+.bd-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.bd-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f7f8;
+    color: #087f8c;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.bd-heading h2 {
+    margin: 0 0 7px;
+    color: #1d2939;
+    font-size: 21px;
+}
+
+.bd-heading p {
+    margin: 0;
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bd-info {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 15px 17px;
+    border: 1px solid #b9e5e8;
+    background: #f0fbfc;
+    color: #176b73;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.bd-info i {
+    margin-top: 3px;
+}
+
+.bd-field-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1d2939;
+    margin-bottom: 15px;
+}
+
+.bd-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.bd-option {
+    display: block;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Only style radio buttons */
+.bd-option input[type="radio"] {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    accent-color: #087f8c;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.bd-option-content {
+    min-height: 165px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px 20px;
+    border: 1px solid #e4e7ec;
+    border-radius: 13px;
+    background: #fff;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.bd-option-content > i {
+    font-size: 23px;
+    color: #087f8c;
+    margin-bottom: 18px;
+}
+
+.bd-option-content strong {
+    color: #1d2939;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.bd-option-content small {
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.bd-option input:checked + .bd-option-content {
+    border: 2px solid #087f8c;
+    background: #f0fbfc;
+    padding: 22px 19px;
+}
+
+.bd-max-label {
+    margin-top: 12px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e0f5e9;
+    color: #167447;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bd-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.bd-preview > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 19px;
+    background: #f8fafc;
+    border: 1px solid #eaecf0;
+    border-radius: 10px;
+}
+
+.bd-preview span {
+    color: #667085;
+    font-size: 13px;
+}
+
+.bd-preview strong {
+    color: #1d2939;
+    font-size: 15px;
+}
+
+.bd-message {
+    min-height: 20px;
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: #167447;
+}
+
+.bd-message.error {
+    color: #dc4c64;
+}
+
+.bd-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.bd-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+@media (max-width: 850px) {
+    .bd-options {
+        grid-template-columns: 1fr;
+    }
+
+    .bd-option-content {
+        min-height: 140px;
+    }
+}
+
+@media (max-width: 520px) {
+    .bd-page {
+        padding: 18px;
+    }
+
+    .bd-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .bd-heading h2 {
+        font-size: 18px;
+    }
+
+    .bd-actions button {
+        width: 100%;
+    }
+}
+/* =========================================
+   CUSTOM DAYS INPUT
+========================================= */
+
+.bd-custom-option #bdCustomDays {
+    display: none;
+    position: relative;
+
+    width: 100%;
+    max-width: 240px;
+    height: 50px;
+
+    margin-top: 15px;
+    padding: 12px 15px;
+
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #1d2939;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* Show input when Custom Days is selected */
+
+.bd-custom-option input[type="radio"]:checked
++ .bd-option-content #bdCustomDays {
+    display: block;
+}
+
+/* Focus effect */
+
+.bd-custom-option #bdCustomDays:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 4px rgba(8, 127, 140, 0.12);
+}
+
+/* Placeholder */
+
+.bd-custom-option #bdCustomDays::placeholder {
+    color: #98a2b3;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Limit information */
+
+#bdCustomLimit {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+/* Selected card effect */
+
+.bd-custom-option .bd-option-content {
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.bd-custom-option input[type="radio"]:checked
++ .bd-option-content {
+    box-shadow: 0 4px 14px rgba(8, 127, 140, 0.08);
+}
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.bd-actions .hm-button-primary {
+    min-height: 48px;
+    padding: 13px 22px;
+    border: 1px solid #087f8c;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #087f8c, #05636d);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    box-shadow: 0 4px 10px rgba(8, 127, 140, 0.18);
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.bd-actions .hm-button-primary:hover {
+    background: linear-gradient(135deg, #0695a3, #087f8c);
+    box-shadow: 0 7px 16px rgba(8, 127, 140, 0.24);
+    transform: translateY(-1px);
+}
+
+.bd-actions .hm-button-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(8, 127, 140, 0.16);
+}
+
+.bd-actions .hm-button-primary:focus-visible {
+    outline: 3px solid rgba(8, 127, 140, 0.25);
+    outline-offset: 3px;
+}
+
+.bd-actions .hm-button-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   SUCCESS / ERROR FEEDBACK
+========================================= */
+
+.bd-message {
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    margin: 18px 0 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.bd-message.show {
+    display: flex;
+    animation: bdMessageAppear 0.22s ease-out;
+}
+
+.bd-message.success {
+    color: #176b43;
+    background: #edfaf2;
+    border-color: #b8e8cb;
+}
+
+.bd-message.error {
+    color: #b42336;
+    background: #fff1f2;
+    border-color: #fecdd3;
+}
+
+.bd-message i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: 16px;
+}
+
+.bd-message.success i {
+    color: #16834a;
+}
+
+.bd-message.error i {
+    color: #d92d45;
+}
+
+@keyframes bdMessageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bd-message.show {
+        animation: none;
+    }
+
+    .bd-actions .hm-button-primary {
+        transition: none;
+    }
+}
+/* =========================================
+   FORCE CUSTOM DAYS INPUT SIZE
+========================================= */
+
+#bookingDurationPage #bdCustomDays {
+    position: static !important;
+
+    width: 260px !important;
+    max-width: 100% !important;
+    height: 54px !important;
+
+    display: none;
+    box-sizing: border-box !important;
+
+    margin-top: 16px !important;
+    padding: 12px 16px !important;
+
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+
+    background: #ffffff !important;
+    color: #163a6b !important;
+
+    font-size: 18px !important;
+    font-weight: 600 !important;
+
+    outline: none !important;
+    box-shadow: none;
+}
+
+/* Show input when Custom Days is selected */
+
+#bookingDurationPage
+.bd-custom-option
+input[type="radio"]:checked
++ .bd-option-content
+#bdCustomDays {
+    display: block !important;
+}
+
+/* Input focus */
+
+#bookingDurationPage #bdCustomDays:focus {
+    border-color: #087f8c !important;
+    box-shadow: 0 0 0 4px rgba(8, 127, 140, 0.13) !important;
+}
+
+/* Placeholder */
+
+#bookingDurationPage #bdCustomDays::placeholder {
+    font-size: 14px;
+    font-weight: 400;
+    color: #98a2b3;
+}

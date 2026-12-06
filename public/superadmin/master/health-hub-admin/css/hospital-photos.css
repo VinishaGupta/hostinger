@@ -1,0 +1,475 @@
+/* ===========================================
+        IMAGE LABEL MODAL
+=========================================== */
+
+#photoLabelModal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+#photoLabelModal.active{
+    display:flex;
+}
+
+#photoLabelModal .modal-content{
+    width:420px;
+    max-width:95%;
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+
+    from{
+
+        transform:scale(.9);
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+        opacity:1;
+
+    }
+
+}
+.label-preview-image{
+
+    width:100%;
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    margin:15px 0;
+
+    border:2px solid #ececec;
+
+}
+#photoLabelInput{
+
+    width:100%;
+
+    padding:12px 15px;
+
+    font-size:15px;
+
+    border:1px solid #d9d9d9;
+
+    border-radius:10px;
+
+    margin-top:10px;
+
+    margin-bottom:12px;
+
+    box-sizing:border-box;
+
+}
+.photo-label{
+
+    margin-top:10px;
+
+    text-align:center;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#2d3748;
+
+    word-break:break-word;
+
+}
+.photo-card{
+
+    width:100%;
+
+    max-width:220px;
+
+    background:#fff;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    position:relative;
+
+}
+.photo-card img{
+
+    width:100%;
+
+    height:170px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+.remove-photo{
+
+    position:absolute;
+
+    top:10px;
+
+    right:10px;
+
+    width:36px;
+
+    height:36px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#ef4444;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.remove-photo:hover{
+
+    transform:scale(1.08);
+
+}
+/* ===========================================
+        PHOTO GALLERY GRID
+=========================================== */
+
+#photoGallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(4, 220px);
+
+    gap:20px;
+
+    align-items:start;
+
+}
+
+
+/* Responsive */
+
+@media(max-width:1200px){
+
+    #photoGallery{
+
+        grid-template-columns:repeat(3,220px);
+
+    }
+
+}
+
+
+@media(max-width:900px){
+
+    #photoGallery{
+
+        grid-template-columns:repeat(2,220px);
+
+    }
+
+}
+
+
+@media(max-width:550px){
+
+    #photoGallery{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .photo-card{
+
+        width:100%;
+
+    }
+
+}
+.selected-photo{
+
+    border:3px solid #16a34a;
+
+    background:#f0fdf4;
+
+}
+.photo-selected-badge{
+
+    position:absolute;
+
+    top:10px;
+
+    right:10px;
+
+    width:32px;
+
+    height:32px;
+
+    border-radius:50%;
+
+    background:#16a34a;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    transition:.25s;
+
+}
+.selected-photo .photo-selected-badge{
+
+    opacity:1;
+
+}
+.photo-selection-badge{
+    opacity:0;
+    transform:scale(.8);
+    transition:.25s;
+}
+
+.selected-photo .photo-selection-badge{
+    opacity:1;
+    transform:scale(1);
+}
+/* ==========================================================
+        PHOTO SELECTION
+========================================================== */
+
+.photo-card{
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.photo-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.selected-photo{
+
+    border:4px solid #22c55e;
+
+}
+
+.photo-selection-badge{
+
+    position:absolute;
+
+    top:10px;
+
+    left:10px;
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    color:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:15px;
+
+    opacity:0;
+
+    transform:scale(.6);
+
+    transition:.25s;
+
+    z-index:2;
+
+}
+
+.selected-photo .photo-selection-badge{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+
+/* PHOTO PAYMENT POPUP */
+
+#photoPaymentModal.photo-payment-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.60);
+
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    z-index: 999999;
+    isolation: isolate;
+}
+
+#photoPaymentModal.photo-payment-overlay.active {
+    display: flex;
+}
+
+#photoPaymentModal .photo-payment-popup {
+    width: 100%;
+    max-width: 430px;
+
+    background: #ffffff;
+    padding: 30px 26px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+
+    animation: photoPaymentShow 0.25s ease;
+}
+
+#photoPaymentModal .photo-payment-popup h3 {
+    margin: 0 0 14px;
+
+    color: #222222;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#photoPaymentModal .photo-payment-popup p {
+    margin: 0 0 25px;
+
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+#photoPaymentModal .photo-payment-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+#photoPaymentModal .photo-payment-actions button {
+    flex: 1;
+    padding: 12px 15px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#photoPaymentModal #cancelPhotoPayment {
+    background: #e9ecef;
+    color: #444444;
+}
+
+#photoPaymentModal #cancelPhotoPayment:hover {
+    background: #dce0e4;
+}
+
+#photoPaymentModal #goToPaymentBtn {
+    background: #198754;
+    color: #ffffff;
+}
+
+#photoPaymentModal #goToPaymentBtn:hover {
+    background: #157347;
+}
+
+@keyframes photoPaymentShow {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    #photoPaymentModal .photo-payment-popup {
+        padding: 25px 18px;
+    }
+
+    #photoPaymentModal .photo-payment-popup h3 {
+        font-size: 19px;
+    }
+
+    #photoPaymentModal .photo-payment-actions {
+        gap: 8px;
+    }
+
+    #photoPaymentModal .photo-payment-actions button {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+}
+#photoGallery .photo-card button.edit-photo {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border: 1px solid #0f766e !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 5px rgba(15, 118, 110, 0.2) !important;
+    transition: all 0.2s ease !important;
+}
+
+#photoGallery .photo-card button.edit-photo:hover {
+    background: #115e59 !important;
+    border-color: #115e59 !important;
+}

@@ -1,0 +1,3366 @@
+/* ==========================================================
+   WEEKLY TIMINGS
+   Fresh Schedule Builder
+========================================================== */
+
+:root {
+
+    --wt-blue: #2563eb;
+
+    --wt-blue-dark: #1d4ed8;
+
+    --wt-purple: #7c3aed;
+
+    --wt-green: #16a34a;
+
+    --wt-orange: #f59e0b;
+
+    --wt-red: #dc2626;
+
+    --wt-bg: #f4f7fb;
+
+    --wt-card: #ffffff;
+
+    --wt-text: #17324d;
+
+    --wt-muted: #64748b;
+
+    --wt-border: #dbe4ef;
+
+    --wt-light-blue: #eff6ff;
+
+    --wt-light-purple: #f5f3ff;
+
+    --wt-light-green: #f0fdf4;
+
+    --wt-light-orange: #fffbeb;
+
+    --wt-shadow:
+        0 10px 30px rgba(
+            15,
+            93,
+            169,
+            0.08
+        );
+
+}
+
+
+/* ==========================================================
+   MAIN SHELL
+========================================================== */
+
+.wt-shell {
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 25px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+.wt-hero {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 28px 30px;
+
+    margin-bottom: 24px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #f5f3ff
+        );
+
+    border: 1px solid #dbeafe;
+
+}
+
+
+.wt-hero-icon {
+
+    width: 62px;
+
+    height: 62px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wt-blue),
+            var(--wt-purple)
+        );
+
+    color: #ffffff;
+
+    font-size: 27px;
+
+    box-shadow:
+        0 8px 20px
+        rgba(
+            37,
+            99,
+            235,
+            0.22
+        );
+
+}
+
+
+.wt-eyebrow {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--wt-blue);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+
+}
+
+
+.wt-hero h1 {
+
+    margin: 0 0 5px;
+
+    color: var(--wt-text);
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+}
+
+
+.wt-hero p {
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.wt-card {
+
+    margin-bottom: 24px;
+
+    padding: 26px;
+
+    background: var(--wt-card);
+
+    border: 1px solid var(--wt-border);
+
+    border-radius: 18px;
+
+    box-shadow: var(--wt-shadow);
+
+}
+
+
+/* ==========================================================
+   CARD HEADING
+========================================================== */
+
+.wt-card-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 24px;
+
+}
+
+
+.wt-heading-icon {
+
+    width: 46px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+    font-size: 19px;
+
+}
+
+
+.wt-green-icon {
+
+    background: var(--wt-light-green);
+
+    color: var(--wt-green);
+
+}
+
+
+.wt-card-heading h2 {
+
+    margin: 0 0 4px;
+
+    color: var(--wt-text);
+
+    font-size: 20px;
+
+}
+
+
+.wt-card-heading p {
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 13px;
+
+}
+
+
+/* ==========================================================
+   SETUP GRID
+========================================================== */
+
+.wt-setup-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, 2fr)
+        1fr
+        1fr;
+
+    gap: 18px;
+
+}
+
+
+.wt-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.wt-field label {
+
+    color: var(--wt-text);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.wt-field label span {
+
+    color: var(--wt-red);
+
+}
+
+
+.wt-field select,
+
+.wt-field input {
+
+    width: 100%;
+
+    height: 46px;
+
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--wt-border);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: var(--wt-text);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.wt-field select:focus,
+
+.wt-field input:focus {
+
+    border-color: var(--wt-blue);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            37,
+            99,
+            235,
+            0.10
+        );
+
+}
+
+
+.wt-field select:disabled,
+
+.wt-field input:disabled {
+
+    background: #f1f5f9;
+
+    cursor: not-allowed;
+
+}
+
+
+.wt-setup-footer {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 22px;
+
+}
+
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.wt-primary-btn,
+
+.wt-add-btn,
+
+.wt-save-btn {
+
+    border: none;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+
+}
+
+
+.wt-primary-btn {
+
+    min-height: 45px;
+
+    padding: 0 20px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wt-blue),
+            var(--wt-purple)
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 7px 17px
+        rgba(
+            37,
+            99,
+            235,
+            0.18
+        );
+
+}
+
+
+.wt-primary-btn:hover,
+
+.wt-save-btn:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 9px 20px
+        rgba(
+            37,
+            99,
+            235,
+            0.24
+        );
+
+}
+
+
+.wt-primary-btn i,
+
+.wt-save-btn i {
+
+    margin-right: 7px;
+
+}
+
+
+/* ==========================================================
+   ALERT
+========================================================== */
+
+.wt-alert {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 16px;
+
+    padding: 11px 13px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.wt-alert-success {
+
+    background: var(--wt-light-green);
+
+    border: 1px solid #bbf7d0;
+
+    color: #15803d;
+
+}
+
+
+.wt-alert-error {
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    color: #b91c1c;
+
+}
+
+
+.wt-alert-info {
+
+    background: var(--wt-light-blue);
+
+    border: 1px solid #bfdbfe;
+
+    color: #1d4ed8;
+
+}
+
+
+/* ==========================================================
+   BUILDER HEADER
+========================================================== */
+
+.wt-builder-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 23px;
+
+    margin-bottom: 23px;
+
+    border-bottom: 1px solid var(--wt-border);
+
+}
+
+
+.wt-section-label {
+
+    margin-bottom: 5px;
+
+    color: var(--wt-purple);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.3px;
+
+}
+
+
+.wt-builder-header h2 {
+
+    margin: 0 0 8px;
+
+    color: var(--wt-text);
+
+    font-size: 22px;
+
+}
+
+
+.wt-opd-summary {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 7px 11px;
+
+    border-radius: 8px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-muted);
+
+    font-size: 12px;
+
+}
+
+
+.wt-opd-summary strong {
+
+    color: var(--wt-blue);
+
+}
+
+
+.wt-outline-btn {
+
+    min-height: 40px;
+
+    padding: 0 15px;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: var(--wt-blue);
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.wt-outline-btn:hover {
+
+    background: var(--wt-light-blue);
+
+}
+
+
+/* ==========================================================
+   ENTRY PANEL
+========================================================== */
+
+.wt-entry-panel {
+
+    padding: 20px;
+
+    margin-bottom: 27px;
+
+    border: 1px solid #ddd6fe;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fafaff,
+            #f8faff
+        );
+
+}
+
+
+.wt-entry-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.wt-entry-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: var(--wt-light-purple);
+
+    color: var(--wt-purple);
+
+}
+
+
+.wt-entry-title h3 {
+
+    margin: 0 0 3px;
+
+    color: var(--wt-text);
+
+    font-size: 16px;
+
+}
+
+
+.wt-entry-title p {
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 12px;
+
+}
+
+
+.wt-entry-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.15fr
+        1fr
+        1fr
+        1.5fr
+        1.3fr
+        auto;
+
+    gap: 14px;
+
+    align-items: end;
+
+}
+
+
+/* ==========================================================
+   DAY OFF SWITCH
+========================================================== */
+
+.wt-day-off-box {
+
+    min-height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+.wt-switch-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    cursor: pointer;
+
+}
+
+
+.wt-switch-label input {
+
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+.wt-switch {
+
+    position: relative;
+
+    width: 40px;
+
+    height: 22px;
+
+    flex-shrink: 0;
+
+    border-radius: 20px;
+
+    background: #cbd5e1;
+
+    transition: .2s ease;
+
+}
+
+
+.wt-switch::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 16px;
+
+    height: 16px;
+
+    top: 3px;
+
+    left: 3px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 2px 4px
+        rgba(
+            0,
+            0,
+            0,
+            .18
+        );
+
+    transition: .2s ease;
+
+}
+
+
+.wt-switch-label input:checked + .wt-switch {
+
+    background: var(--wt-orange);
+
+}
+
+
+.wt-switch-label input:checked + .wt-switch::after {
+
+    transform: translateX(18px);
+
+}
+
+
+.wt-switch-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+.wt-switch-text strong {
+
+    color: var(--wt-text);
+
+    font-size: 12px;
+
+}
+
+
+.wt-switch-text small {
+
+    color: var(--wt-muted);
+
+    font-size: 10px;
+
+}
+
+
+/* ==========================================================
+   ADD SLOT BUTTON
+========================================================== */
+
+.wt-add-slot-wrap {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+}
+
+
+.wt-add-btn {
+
+    height: 46px;
+
+    padding: 0 16px;
+
+    white-space: nowrap;
+
+    border-radius: 10px;
+
+    background: var(--wt-green);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 6px 14px
+        rgba(
+            22,
+            163,
+            74,
+            .16
+        );
+
+}
+
+
+.wt-add-btn:hover {
+
+    background: #15803d;
+
+    transform: translateY(-1px);
+
+}
+
+
+/* ==========================================================
+   SCHEDULE HEADING
+========================================================== */
+
+.wt-schedule-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.wt-schedule-heading h3 {
+
+    margin: 0 0 4px;
+
+    color: var(--wt-text);
+
+    font-size: 17px;
+
+}
+
+
+.wt-schedule-heading p {
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 12px;
+
+}
+
+
+.wt-total-badge {
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.wt-empty-state {
+
+    padding: 42px 20px;
+
+    text-align: center;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 13px;
+
+    background: #f8fafc;
+
+}
+
+
+.wt-empty-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 13px;
+
+    border-radius: 15px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+    font-size: 22px;
+
+}
+
+
+.wt-empty-state h4 {
+
+    margin: 0 0 6px;
+
+    color: var(--wt-text);
+
+    font-size: 15px;
+
+}
+
+
+.wt-empty-state p {
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================================
+   DAYS LIST
+========================================================== */
+
+.wt-days-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+
+/* ==========================================================
+   DAY ACCORDION
+========================================================== */
+
+.wt-day-accordion {
+
+    overflow: hidden;
+
+    border: 1px solid var(--wt-border);
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.wt-day-accordion:hover {
+
+    border-color: #bfdbfe;
+
+}
+
+
+.wt-day-open {
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 5px 18px
+        rgba(
+            37,
+            99,
+            235,
+            .07
+        );
+
+}
+
+
+/* ==========================================================
+   DAY HEADER
+========================================================== */
+
+.wt-day-header {
+
+    min-height: 68px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 10px 14px;
+
+    cursor: pointer;
+
+}
+
+
+.wt-day-main {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.wt-day-number {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+
+.wt-day-name-wrap {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.wt-day-name-wrap strong {
+
+    color: var(--wt-text);
+
+    font-size: 14px;
+
+}
+
+
+.wt-day-name-wrap span {
+
+    color: var(--wt-muted);
+
+    font-size: 11px;
+
+}
+
+
+.wt-day-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.wt-status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+.wt-active-badge {
+
+    background: var(--wt-light-green);
+
+    color: var(--wt-green);
+
+}
+
+
+.wt-off-badge {
+
+    background: var(--wt-light-orange);
+
+    color: #b45309;
+
+}
+
+
+.wt-chevron-btn {
+
+    width: 34px;
+
+    height: 34px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    color: var(--wt-muted);
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        background .2s ease;
+
+}
+
+
+.wt-day-open
+.wt-chevron-btn {
+
+    transform: rotate(180deg);
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+}
+
+
+/* ==========================================================
+   DAY CONTENT
+========================================================== */
+
+.wt-day-content {
+
+    display: grid;
+
+    grid-template-rows: 0fr;
+
+    transition:
+        grid-template-rows .25s ease;
+
+}
+
+
+.wt-day-open .wt-day-content {
+
+    grid-template-rows: 1fr;
+
+}
+
+
+.wt-day-content-inner {
+
+    overflow: hidden;
+
+    min-height: 0;
+
+    border-top: 0 solid var(--wt-border);
+
+}
+
+
+.wt-day-open
+.wt-day-content-inner {
+
+    border-top-width: 1px;
+
+    padding: 12px;
+
+}
+
+
+/* ==========================================================
+   SLOT ROW
+========================================================== */
+
+.wt-slot-row {
+
+    display: grid;
+
+    grid-template-columns:
+        38px
+        185px
+        1fr
+        auto;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 12px;
+
+    margin-bottom: 8px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    background: #fbfdff;
+
+}
+
+
+.wt-slot-number {
+
+    width: 30px;
+
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: var(--wt-light-purple);
+
+    color: var(--wt-purple);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+}
+
+
+.wt-slot-time {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--wt-blue);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+
+.wt-slot-time i {
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+}
+
+
+.wt-slot-description {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--wt-text);
+
+    font-size: 12px;
+
+}
+
+
+.wt-slot-description i {
+
+    color: var(--wt-purple);
+
+}
+
+
+.wt-slot-actions {
+
+    display: flex;
+
+    gap: 6px;
+
+}
+
+
+.wt-slot-action {
+
+    width: 34px;
+
+    height: 34px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+
+}
+
+
+.wt-edit-slot {
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+}
+
+
+.wt-edit-slot:hover {
+
+    background: #dbeafe;
+
+}
+
+
+.wt-delete-slot {
+
+    background: #fef2f2;
+
+    color: var(--wt-red);
+
+}
+
+
+.wt-delete-slot:hover {
+
+    background: #fee2e2;
+
+}
+
+
+/* ==========================================================
+   INLINE ADD
+========================================================== */
+
+.wt-inline-add-slot {
+
+    width: 100%;
+
+    min-height: 40px;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 4px;
+
+    background: var(--wt-light-green);
+
+    color: var(--wt-green);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.wt-inline-add-slot:hover {
+
+    background: #dcfce7;
+
+}
+
+
+.wt-inline-add-slot span {
+
+    margin-left: 4px;
+
+    padding-left: 8px;
+
+    border-left: 1px solid #bbf7d0;
+
+    font-size: 10px;
+
+}
+
+
+/* ==========================================================
+   SLOT LIMIT
+========================================================== */
+
+.wt-slot-limit {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 11px;
+
+    margin-top: 5px;
+
+    border-radius: 8px;
+
+    background: var(--wt-light-orange);
+
+    color: #b45309;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   DAY OFF CONTENT
+========================================================== */
+
+.wt-day-off-content {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    background: var(--wt-light-orange);
+
+}
+
+
+.wt-day-off-large-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #fef3c7;
+
+    color: #d97706;
+
+}
+
+
+.wt-day-off-content strong {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #92400e;
+
+    font-size: 13px;
+
+}
+
+
+.wt-day-off-content p {
+
+    margin: 0;
+
+    color: #a16207;
+
+    font-size: 11px;
+
+}
+
+
+.wt-remove-day-off {
+
+    width: auto;
+
+    margin-left: auto;
+
+    padding: 0 11px;
+
+    background: #ffffff;
+
+    color: #b45309;
+
+    border: 1px solid #fcd34d;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   BUILDER FOOTER
+========================================================== */
+
+.wt-builder-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 22px;
+
+    margin-top: 24px;
+
+    border-top: 1px solid var(--wt-border);
+
+}
+
+
+.wt-cancel-btn {
+
+    height: 44px;
+
+    padding: 0 18px;
+
+    border: 1px solid var(--wt-border);
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: var(--wt-muted);
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.wt-cancel-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.wt-save-btn {
+
+    height: 44px;
+
+    padding: 0 20px;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--wt-blue),
+            var(--wt-purple)
+        );
+
+    color: #ffffff;
+
+}
+
+
+/* ==========================================================
+   SAVED SCHEDULE
+========================================================== */
+
+.wt-saved-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.wt-saved-card {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        auto;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 16px;
+
+    border: 1px solid var(--wt-border);
+
+    border-radius: 13px;
+
+    background: #ffffff;
+
+}
+
+
+.wt-saved-main {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.wt-saved-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+}
+
+
+.wt-saved-info h3 {
+
+    margin: 0 0 5px;
+
+    color: var(--wt-text);
+
+    font-size: 14px;
+
+}
+
+
+.wt-saved-info p {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 11px;
+
+}
+
+
+.wt-saved-stats {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.wt-saved-stats div {
+
+    min-width: 55px;
+
+    padding: 7px 10px;
+
+    text-align: center;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+}
+
+
+.wt-saved-stats strong {
+
+    display: block;
+
+    color: var(--wt-blue);
+
+    font-size: 14px;
+
+}
+
+
+.wt-saved-stats span {
+
+    color: var(--wt-muted);
+
+    font-size: 9px;
+
+}
+
+
+.wt-saved-actions {
+
+    display: flex;
+
+    gap: 6px;
+
+}
+
+
+.wt-saved-actions button {
+
+    height: 35px;
+
+    padding: 0 10px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.wt-view-btn {
+
+    border: 1px solid #bfdbfe;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+}
+
+
+.wt-edit-btn {
+
+    border: 1px solid #ddd6fe;
+
+    background: var(--wt-light-purple);
+
+    color: var(--wt-purple);
+
+}
+
+
+.wt-delete-btn {
+
+    border: 1px solid #fecaca;
+
+    background: #fef2f2;
+
+    color: var(--wt-red);
+
+}
+
+
+/* ==========================================================
+   SAVED EMPTY
+========================================================== */
+
+.wt-saved-empty {
+
+    padding: 35px;
+
+    text-align: center;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+}
+
+
+.wt-saved-empty > div {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 10px;
+
+    border-radius: 12px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+    font-size: 19px;
+
+}
+
+
+.wt-saved-empty strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--wt-text);
+
+    font-size: 13px;
+
+}
+
+
+.wt-saved-empty p {
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* ==========================================================
+   MODAL
+========================================================== */
+
+.wt-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+}
+
+
+.wt-modal[hidden] {
+
+    display: none;
+
+}
+
+
+.wt-modal-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(
+            15,
+            23,
+            42,
+            .45
+        );
+
+}
+
+
+.wt-modal-box {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 760px;
+
+    max-height: 85vh;
+
+    overflow: auto;
+
+    padding: 25px;
+
+    border-radius: 17px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 25px 60px
+        rgba(
+            15,
+            23,
+            42,
+            .20
+        );
+
+}
+
+
+.wt-modal-close {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    width: 34px;
+
+    height: 34px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #f1f5f9;
+
+    color: var(--wt-muted);
+
+    cursor: pointer;
+
+}
+
+
+.wt-modal-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding-right: 35px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.wt-modal-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: var(--wt-light-blue);
+
+    color: var(--wt-blue);
+
+}
+
+
+.wt-modal-header h3 {
+
+    margin: 0 0 4px;
+
+    color: var(--wt-text);
+
+    font-size: 18px;
+
+}
+
+
+.wt-modal-header p {
+
+    margin: 0;
+
+    color: var(--wt-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* ==========================================================
+   MODAL DAYS
+========================================================== */
+
+.wt-modal-day {
+
+    margin-bottom: 10px;
+
+    padding: 12px;
+
+    border: 1px solid var(--wt-border);
+
+    border-radius: 10px;
+
+}
+
+
+.wt-modal-day-head {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.wt-modal-day-head strong {
+
+    color: var(--wt-text);
+
+    font-size: 13px;
+
+}
+
+
+.wt-modal-day-head > span {
+
+    color: var(--wt-muted);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+.wt-modal-slots {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.wt-modal-slot {
+
+    display: grid;
+
+    grid-template-columns:
+        80px
+        160px
+        1fr;
+
+    gap: 10px;
+
+    align-items: center;
+
+    padding: 8px;
+
+    border-radius: 7px;
+
+    background: #f8fafc;
+
+}
+
+
+.wt-modal-slot span {
+
+    color: var(--wt-muted);
+
+    font-size: 10px;
+
+}
+
+
+.wt-modal-slot strong {
+
+    color: var(--wt-blue);
+
+    font-size: 11px;
+
+}
+
+
+.wt-modal-slot small {
+
+    color: var(--wt-text);
+
+    font-size: 10px;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 1200px) {
+
+    .wt-entry-grid {
+
+        grid-template-columns:
+            1fr
+            1fr
+            1fr;
+
+    }
+
+    .wt-add-slot-wrap {
+
+        justify-content: flex-start;
+
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .wt-setup-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .wt-builder-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .wt-saved-card {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .wt-saved-actions {
+
+        justify-content: flex-start;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .wt-shell {
+
+        padding: 15px;
+
+    }
+
+
+    .wt-card {
+
+        padding: 18px;
+
+    }
+
+
+    .wt-hero {
+
+        padding: 20px;
+
+    }
+
+
+    .wt-hero-icon {
+
+        width: 50px;
+
+        height: 50px;
+
+    }
+
+
+    .wt-hero h1 {
+
+        font-size: 22px;
+
+    }
+
+
+    .wt-day-right
+    .wt-status-badge {
+
+        display: none;
+
+    }
+
+
+    .wt-slot-row {
+
+        grid-template-columns:
+            35px
+            1fr
+            auto;
+
+    }
+
+
+    .wt-slot-description {
+
+        grid-column: 2 / 4;
+
+    }
+
+
+    .wt-modal-slot {
+
+        grid-template-columns: 1fr;
+
+        gap: 4px;
+
+    }
+
+
+    .wt-day-off-content {
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .wt-remove-day-off {
+
+        margin-left: 0;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .wt-entry-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .wt-setup-footer {
+
+        justify-content: stretch;
+
+    }
+
+
+    .wt-primary-btn {
+
+        width: 100%;
+
+    }
+
+
+    .wt-builder-footer {
+
+        flex-direction: column-reverse;
+
+    }
+
+
+    .wt-builder-footer button {
+
+        width: 100%;
+
+    }
+
+
+    .wt-saved-actions {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr
+            1fr
+            1fr;
+
+    }
+
+
+    .wt-saved-actions button {
+
+        padding: 0 5px;
+
+    }
+
+}
+/* ==========================================================
+   SLOT SELECT FIELD
+   ========================================================== */
+
+.wt-entry-grid .wt-slot-field {
+    min-width: 0;
+}
+
+.wt-entry-grid .wt-slot-field select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    box-sizing: border-box;
+
+    border: 1px solid var(--wt-border);
+    border-radius: 10px;
+
+    outline: none;
+    background: #ffffff;
+    color: var(--wt-text);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+
+/* Focus */
+
+.wt-entry-grid .wt-slot-field select:focus {
+    border-color: var(--wt-purple);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            124,
+            58,
+            237,
+            0.10
+        );
+}
+
+
+/* Disabled */
+
+.wt-entry-grid .wt-slot-field select:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+
+/* Hover */
+
+.wt-entry-grid .wt-slot-field select:hover:not(:disabled) {
+    border-color: #c4b5fd;
+}
+
+
+/* ==========================================================
+   SLOT FIELD LABEL
+   ========================================================== */
+
+.wt-slot-field label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+
+/* Required star */
+
+.wt-slot-field label span {
+    color: var(--wt-red);
+}
+
+
+/* ==========================================================
+   SLOT NUMBER BADGE
+   ========================================================== */
+
+.wt-slot-number {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   SLOT ROW - IMPROVED ALIGNMENT
+   ========================================================== */
+
+.wt-slot-row {
+    min-width: 0;
+}
+
+.wt-slot-row > * {
+    min-width: 0;
+}
+
+
+/* ==========================================================
+   SLOT TIME - PREVENT OVERFLOW
+   ========================================================== */
+
+.wt-slot-time {
+    min-width: 0;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   SLOT DESCRIPTION - PREVENT OVERFLOW
+   ========================================================== */
+
+.wt-slot-description {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.wt-slot-description span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   INLINE ADD SLOT
+   ========================================================== */
+
+.wt-inline-add-slot {
+    display: flex;
+    align-items: center;
+    border: 1px dashed #bbf7d0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.wt-inline-add-slot:hover {
+    border-color: #86efac;
+    transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+   RESPONSIVE SLOT ENTRY
+   ========================================================== */
+
+@media (max-width: 1200px) {
+
+    .wt-entry-grid .wt-slot-field {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .wt-entry-grid .wt-slot-field select {
+        height: 44px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .wt-entry-grid .wt-slot-field select {
+        height: 46px;
+    }
+
+}
+/* ==========================================================
+   SLOT SELECT FIELD
+========================================================== */
+
+.wt-entry-grid .wt-slot-field {
+    min-width: 0;
+}
+
+.wt-entry-grid .wt-slot-field select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    box-sizing: border-box;
+
+    border: 1px solid var(--wt-border);
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: var(--wt-text);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.wt-entry-grid .wt-slot-field select:focus {
+    border-color: var(--wt-purple);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            124,
+            58,
+            237,
+            0.10
+        );
+}
+
+.wt-entry-grid .wt-slot-field select:hover:not(:disabled) {
+    border-color: #c4b5fd;
+}
+
+.wt-entry-grid .wt-slot-field select:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.wt-slot-field label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wt-slot-field label span {
+    color: var(--wt-red);
+}
+/* ==========================================================
+   OPD BOOKING OPTIONS
+========================================================== */
+
+.wt-setup-option-field,
+.wt-patient-arrival-field {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+
+.wt-option-btn {
+
+    min-height: 44px;
+
+    padding: 0 16px;
+
+    border: 1px solid #d7e3e7;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #344054;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+.wt-option-btn:hover {
+
+    border-color: #087f8c;
+
+    color: #087f8c;
+
+    background: #f3fbfc;
+
+}
+
+
+.wt-option-btn.active {
+
+    background: #087f8c;
+
+    border-color: #087f8c;
+
+    color: #ffffff;
+
+}
+
+
+.wt-option-btn.active:hover {
+
+    background: #05636d;
+
+    border-color: #05636d;
+
+    color: #ffffff;
+
+}
+
+
+.wt-option-btn i {
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================================
+   FIELD HELP TEXT
+========================================================== */
+
+.wt-field-help {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: #667085;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+}
+
+
+/* ==========================================================
+   PATIENT ARRIVAL CONTROL
+========================================================== */
+
+.wt-arrival-control {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.wt-arrival-control input {
+
+    width: 90px;
+
+}
+
+
+.wt-minutes-label {
+
+    color: #667085;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+.wt-arrival-control .wt-option-btn {
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================================
+   DISABLED OPD TIME FIELDS
+========================================================== */
+
+#wtOpdFrom:disabled,
+#wtOpdTo:disabled,
+#wtAdvanceMinutes:disabled {
+
+    background: #eef2f4;
+
+    color: #98a2b3;
+
+    border-color: #d8e0e4;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .wt-arrival-control {
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .wt-arrival-control {
+
+        display: grid;
+
+        grid-template-columns: 90px 1fr;
+
+    }
+
+
+    .wt-arrival-control .wt-option-btn {
+
+        grid-column: 1 / -1;
+
+        width: 100%;
+
+    }
+
+}
+/* ==========================================================
+   PATIENT COUNT
+========================================================== */
+
+#wtPatientCount {
+    width: 100%;
+}
+
+
+/* ==========================================================
+   PATIENT DURATION PREVIEW
+========================================================== */
+
+.wt-patient-duration-preview {
+
+    min-height: 74px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #d7e3e7;
+
+    border-radius: 10px;
+
+    background: #f3fbfc;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    align-self: end;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================================
+   DURATION ICON
+========================================================== */
+
+.wt-patient-duration-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    background: #087f8c;
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 15px;
+
+}
+
+
+/* ==========================================================
+   DURATION INFORMATION
+========================================================== */
+
+.wt-patient-duration-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+
+}
+
+
+.wt-patient-duration-info span {
+
+    color: #667085;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.wt-patient-duration-info strong {
+
+    color: #087f8c;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+}
+
+
+/* ==========================================================
+   PATIENT FIELD HELP
+========================================================== */
+
+.wt-field .wt-field-help {
+
+    margin-top: 7px;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .wt-patient-duration-preview {
+
+        align-self: stretch;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .wt-patient-duration-preview {
+
+        width: 100%;
+
+        min-height: 68px;
+
+    }
+
+}
+/* ==========================================================
+   PATIENT COUNT FIELD
+========================================================== */
+
+.wt-patient-count-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.wt-patient-count-field .wt-field-help {
+    min-height: 32px;
+}
+
+/* ==========================================================
+   SAVED SCHEDULE - SHIFT DETAILS
+========================================================== */
+
+.wt-saved-shift-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 18px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid #e4eaee;
+
+}
+
+
+.wt-saved-shift-summary {
+
+    display: grid;
+
+    grid-template-columns:
+        150px
+        150px
+        1fr
+        1fr;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #e4eaee;
+
+    border-radius: 9px;
+
+    background: #f8fafb;
+
+}
+
+
+/* ==========================================================
+   DAY + SHIFT
+========================================================== */
+
+.wt-saved-shift-day {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+.wt-saved-shift-day span {
+
+    color: #667085;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.wt-saved-shift-day strong {
+
+    color: #344054;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   TIME
+========================================================== */
+
+.wt-saved-shift-time {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #344054;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+.wt-saved-shift-time i {
+
+    color: #087f8c;
+
+    font-size: 11px;
+
+}
+
+
+/* ==========================================================
+   PATIENT INFORMATION
+========================================================== */
+
+.wt-saved-shift-patients,
+.wt-saved-shift-duration {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+
+.wt-saved-shift-patients span,
+.wt-saved-shift-duration span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #667085;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.wt-saved-shift-patients span i,
+.wt-saved-shift-duration span i {
+
+    color: #087f8c;
+
+}
+
+
+.wt-saved-shift-patients strong,
+.wt-saved-shift-duration strong {
+
+    color: #344054;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   DAY OFF
+========================================================== */
+
+.wt-saved-day-summary {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 11px 13px;
+
+    border: 1px solid #e4eaee;
+
+    border-radius: 9px;
+
+    background: #f8fafb;
+
+}
+
+
+.wt-saved-day-name {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #344054;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+.wt-saved-day-name i {
+
+    color: #087f8c;
+
+}
+
+
+.wt-saved-day-off {
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    background: #f1f3f5;
+
+    color: #667085;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .wt-saved-shift-summary {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .wt-saved-shift-summary {
+
+        grid-template-columns: 1fr;
+
+        gap: 9px;
+
+    }
+
+    .wt-saved-shift-patients,
+    .wt-saved-shift-duration {
+
+        justify-content: flex-start;
+
+        gap: 12px;
+
+    }
+
+}

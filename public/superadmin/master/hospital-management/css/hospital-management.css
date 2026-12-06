@@ -1,0 +1,3833 @@
+/* ==========================================================
+            HOSPITAL MANAGEMENT DASHBOARD
+            MAIN STYLESHEET
+            Redesigned to match Hospital Admin UI
+========================================================== */
+
+
+/* ==========================================================
+                        RESET
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins','Segoe UI',Arial,sans-serif;
+    background:#f5f8ff;
+    color:#222;
+    overflow-x:hidden;
+}
+
+
+/* ==========================================================
+                        VARIABLES
+========================================================== */
+
+:root{
+
+    --primary:#0d6efd;
+    --primary-dark:#0a58ca;
+    --primary-light:#eaf3ff;
+
+    --secondary:#2bb673;
+    --secondary-light:#eaf9f2;
+
+    --dark:#163A6B;
+    --dark-deep:#102f57;
+
+    --white:#ffffff;
+
+    --background:#f5f8ff;
+
+    --border:#e3ebf5;
+
+    --text:#26364a;
+    --muted:#6b7a90;
+
+    --success:#2bb673;
+    --danger:#dc4c64;
+    --warning:#e7a52d;
+
+    --shadow:
+        0 10px 30px rgba(22,58,107,.07);
+
+    --shadow-hover:
+        0 16px 40px rgba(22,58,107,.12);
+
+    --radius:20px;
+}
+
+
+/* ==========================================================
+                        DASHBOARD
+========================================================== */
+
+.hm-dashboard{
+
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+
+    background:var(--background);
+}
+
+
+/* ==========================================================
+                        SIDEBAR
+========================================================== */
+
+.hm-sidebar{
+
+    width:270px;
+    min-width:270px;
+
+    height:100vh;
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    display:flex;
+    flex-direction:column;
+
+    background:
+        linear-gradient(
+            180deg,
+            #163A6B 0%,
+            #12345f 55%,
+            #102f57 100%
+        );
+
+    color:#ffffff;
+
+    z-index:1000;
+
+    box-shadow:
+        8px 0 30px rgba(22,58,107,.12);
+}
+
+
+/* ==========================================================
+                    SIDEBAR HEADER
+========================================================== */
+
+.hm-sidebar-header{
+
+    padding:25px 22px 20px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.08);
+}
+
+
+.hm-logo{
+
+    display:flex;
+    align-items:center;
+
+    gap:13px;
+}
+
+
+.hm-logo-icon{
+
+    width:44px;
+    height:44px;
+
+    border-radius:13px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0d6efd,
+            #2bb673
+        );
+
+    box-shadow:
+        0 8px 22px rgba(13,110,253,.25);
+
+    font-size:20px;
+}
+
+
+.hm-logo h2{
+
+    font-size:17px;
+    font-weight:700;
+
+    letter-spacing:-.2px;
+
+    color:#ffffff;
+}
+
+
+.hm-logo span{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:#a9bfdc;
+
+    font-size:11px;
+}
+
+
+/* ==========================================================
+                    DOCTOR PROFILE
+========================================================== */
+
+.hm-doctor-mini-profile{
+
+    margin:20px 15px;
+
+    padding:13px;
+
+    display:flex;
+    align-items:center;
+
+    gap:11px;
+
+    border-radius:15px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+
+.hm-doctor-mini-profile:hover{
+
+    background:
+        rgba(255,255,255,.10);
+
+    transform:translateY(-1px);
+}
+
+
+.hm-doctor-avatar{
+
+    width:42px;
+    height:42px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf3ff,
+            #eefaf5
+        );
+
+    color:var(--primary);
+
+    font-size:18px;
+}
+
+
+.hm-doctor-info{
+
+    min-width:0;
+}
+
+
+.hm-doctor-info strong{
+
+    display:block;
+
+    font-size:13px;
+
+    color:#ffffff;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+}
+
+
+.hm-doctor-info span{
+
+    display:block;
+
+    margin-top:3px;
+
+    font-size:10px;
+
+    color:#a9bfdc;
+}
+
+
+/* ==========================================================
+                        NAVIGATION
+========================================================== */
+
+.hm-navigation{
+
+    flex:1;
+
+    padding:12px 14px;
+
+    overflow-y:auto;
+
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+
+
+/* =========================
+        SECTION LABEL
+========================= */
+
+.hm-nav-label{
+
+    padding:16px 12px 9px;
+
+    font-size:9px;
+
+    font-weight:700;
+
+    letter-spacing:1.2px;
+
+    color:#91a9c7;
+}
+
+
+/* =========================
+        NAV BUTTON
+========================= */
+
+.hm-nav-item{
+
+    width:100%;
+
+    min-height:48px;
+
+    margin-bottom:7px;
+
+    border:1px solid transparent;
+
+    outline:none;
+
+    background:transparent;
+
+    color:#b8c9dd;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:0 14px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    font-size:13px;
+
+    font-weight:500;
+
+    text-align:left;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+
+/* =========================
+        HOVER
+========================= */
+
+.hm-nav-item:hover{
+
+    background:
+        rgba(255,255,255,.08);
+
+    border-color:
+        rgba(255,255,255,.07);
+
+    color:#ffffff;
+
+    transform:translateX(2px);
+}
+
+
+/* =========================
+        ACTIVE BUTTON
+========================= */
+
+.hm-nav-item.active{
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13,110,253,.30),
+            rgba(13,110,253,.14)
+        );
+
+    border-color:
+        rgba(13,110,253,.20);
+
+    color:#ffffff;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.10);
+}
+
+
+/* LEFT ACTIVE INDICATOR */
+
+.hm-nav-item.active::before{
+
+    content:"";
+
+    width:3px;
+
+    height:25px;
+
+    position:absolute;
+
+    left:0;
+
+    border-radius:0 4px 4px 0;
+
+    background:#0d6efd;
+}
+
+
+/* Make button position relative */
+
+.hm-nav-item{
+
+    position:relative;
+}
+
+
+/* =========================
+        ICON
+========================= */
+
+.hm-nav-icon{
+
+    width:34px;
+
+    height:34px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+    border-radius:9px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color:#9bb1cc;
+
+    font-size:14px;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+
+/* Hover icon */
+
+.hm-nav-item:hover .hm-nav-icon{
+
+    background:
+        rgba(255,255,255,.10);
+
+    color:#ffffff;
+}
+
+
+/* Active icon */
+
+.hm-nav-item.active .hm-nav-icon{
+
+    background:
+        rgba(13,110,253,.18);
+
+    color:#5fa3ff;
+}
+
+
+/* =========================
+        TEXT
+========================= */
+
+.hm-nav-text{
+
+    flex:1;
+
+    font-size:13px;
+
+    font-weight:500;
+}
+
+
+/* =========================
+        ARROW
+========================= */
+
+.hm-nav-arrow{
+
+    width:24px;
+    height:24px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:7px;
+
+    font-size:9px;
+
+    color:#829bb9;
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease;
+}
+
+
+.hm-nav-item:hover .hm-nav-arrow{
+
+    background:
+        rgba(255,255,255,.07);
+
+    color:#ffffff;
+}
+
+
+.hm-nav-item.open .hm-nav-arrow{
+
+    transform:rotate(180deg);
+
+    color:#5fa3ff;
+}
+
+/* ==========================================================
+                    SCHEDULE SUBMENU
+========================================================== */
+
+.hm-submenu{
+    display:none;
+    padding:5px 14px 10px 47px;
+    margin-bottom:5px;
+}
+
+.hm-submenu.show{
+    display:block;
+}
+
+/* Individual submenu buttons */
+
+.hm-submenu-item{
+    position:relative;
+
+    width:100%;
+    min-height:42px;
+
+    margin-bottom:6px;
+
+    padding:0 14px;
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:10px;
+
+    background:rgba(255,255,255,.035);
+
+    color:#aebfd4;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+
+    font-family:inherit;
+    font-size:12px;
+    font-weight:500;
+
+    text-align:left;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+
+/* Small vertical connection line */
+
+.hm-submenu-item::before{
+    content:"";
+
+    position:absolute;
+
+    left:-16px;
+    top:50%;
+
+    width:7px;
+    height:7px;
+
+    transform:translateY(-50%);
+
+    border-radius:50%;
+
+    background:#6f87a4;
+
+    transition:
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+
+/* Hover */
+
+.hm-submenu-item:hover{
+    background:rgba(255,255,255,.09);
+
+    border-color:rgba(255,255,255,.12);
+
+    color:#ffffff;
+
+    transform:translateX(2px);
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.08);
+}
+
+.hm-submenu-item:hover::before{
+    background:#5fa3ff;
+
+    box-shadow:
+        0 0 0 4px rgba(13,110,253,.12);
+}
+
+
+/* Active submenu button */
+
+.hm-submenu-item.active{
+    background:linear-gradient(
+        90deg,
+        rgba(13,110,253,.24),
+        rgba(13,110,253,.10)
+    );
+
+    border-color:rgba(13,110,253,.22);
+
+    color:#ffffff;
+
+    font-weight:600;
+
+    box-shadow:
+        0 5px 14px rgba(13,110,253,.10);
+}
+
+.hm-submenu-item.active::before{
+    background:#0d6efd;
+
+    box-shadow:
+        0 0 0 4px rgba(13,110,253,.15);
+}
+
+/* ==========================================================
+                        DIVIDER
+========================================================== */
+
+.hm-nav-divider{
+
+    height:1px;
+
+    margin:14px 8px;
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+
+/* ==========================================================
+                        LOGOUT
+========================================================== */
+
+.hm-logout-button{
+
+    margin-top:4px;
+}
+
+
+.hm-logout-button:hover{
+
+    color:#ff9aaa;
+
+    background:
+        rgba(220,76,100,.10);
+
+    border-color:
+        rgba(220,76,100,.10);
+
+    box-shadow:none;
+
+    transform:translateX(2px);
+}
+
+
+.hm-logout-button:hover .hm-nav-icon{
+
+    background:
+        rgba(220,76,100,.12);
+
+    color:#ff8b9d;
+}
+
+
+/* ==========================================================
+                    SIDEBAR FOOTER
+========================================================== */
+
+.hm-sidebar-footer{
+
+    padding:15px 20px 18px;
+
+    border-top:
+        1px solid rgba(255,255,255,.08);
+}
+
+
+.hm-secure-status{
+
+    display:flex;
+    align-items:center;
+
+    gap:7px;
+
+    font-size:10px;
+
+    color:#a9bfdc;
+}
+
+
+.hm-secure-dot{
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#2bb673;
+
+    box-shadow:
+        0 0 0 4px rgba(43,182,115,.12);
+}
+
+
+.hm-sidebar-footer small{
+
+    display:block;
+
+    margin-top:8px;
+
+    color:#7896bb;
+
+    font-size:9px;
+}
+
+
+/* ==========================================================
+                        MAIN
+========================================================== */
+
+.hm-main{
+
+    width:calc(100% - 270px);
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+    background:#f5f8ff;
+}
+
+
+/* ==========================================================
+                        TOPBAR
+========================================================== */
+
+.hm-topbar{
+
+    min-height:91px;
+
+    padding:
+        18px 35px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:25px;
+
+    background:#ffffff;
+
+    border-bottom:
+        1px solid var(--border);
+
+    box-shadow:
+        0 2px 10px rgba(22,58,107,.025);
+}
+
+
+.hm-page-kicker{
+
+    display:block;
+
+    margin-bottom:4px;
+
+    color:var(--primary);
+
+    font-size:9px;
+
+    font-weight:800;
+
+    letter-spacing:1.2px;
+}
+
+
+.hm-page-heading h1{
+
+    font-size:24px;
+
+    line-height:1.2;
+
+    letter-spacing:-.6px;
+
+    color:var(--dark);
+
+    font-weight:700;
+}
+
+
+.hm-page-heading p{
+
+    margin-top:5px;
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+
+.hm-topbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:17px;
+}
+
+
+.hm-current-date{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    color:#71809a;
+
+    font-size:11px;
+
+    padding-right:5px;
+}
+
+
+.hm-current-date i{
+
+    color:var(--primary);
+}
+
+
+.hm-icon-button{
+
+    position:relative;
+
+    width:38px;
+    height:38px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:11px;
+
+    background:#ffffff;
+
+    color:#657894;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:
+        all .2s ease;
+}
+
+
+.hm-icon-button:hover{
+
+    background:var(--primary-light);
+
+    color:var(--primary);
+
+    border-color:#cfe0f7;
+
+    transform:translateY(-1px);
+}
+
+
+.hm-notification-dot{
+
+    position:absolute;
+
+    right:8px;
+    top:7px;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#e85a6d;
+
+    border:1.5px solid #ffffff;
+}
+
+
+.hm-top-avatar{
+
+    width:40px;
+    height:40px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf3ff,
+            #eefaf5
+        );
+
+    color:var(--primary);
+
+    font-size:17px;
+
+    border:
+        1px solid #e1ecf8;
+}
+
+
+/* ==========================================================
+                        CONTENT
+========================================================== */
+
+.hm-content{
+
+    padding:30px 35px 50px;
+
+    max-width:1500px;
+}
+
+
+/* ==========================================================
+                    COMMON SECTION CARD
+========================================================== */
+
+.hm-card{
+
+    background:#ffffff;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+
+    transition:
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+
+.hm-card:hover{
+
+    box-shadow:var(--shadow-hover);
+}
+
+
+.hm-card-header{
+
+    padding:23px 25px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    background:#ffffff;
+}
+
+
+.hm-card-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+
+.hm-card-title-icon{
+
+    width:40px;
+    height:40px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf3ff,
+            #eefaf5
+        );
+
+    color:var(--primary);
+
+    border:
+        1px solid #e0ecf8;
+}
+
+
+.hm-card-title h2{
+
+    font-size:16px;
+
+    color:var(--dark);
+
+    font-weight:700;
+}
+
+
+.hm-card-title p{
+
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:11px;
+}
+
+
+/* ==========================================================
+                    EMPTY APPOINTMENT STATE
+========================================================== */
+
+.hm-empty-card{
+
+    min-height:450px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:50px;
+}
+
+
+.hm-empty-content{
+
+    max-width:460px;
+}
+
+
+.hm-empty-icon{
+
+    width:78px;
+    height:78px;
+
+    margin:0 auto 22px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf3ff,
+            #eefaf5
+        );
+
+    color:var(--primary);
+
+    font-size:30px;
+
+    border:
+        1px solid #dfebf7;
+
+    box-shadow:
+        0 10px 25px rgba(13,110,253,.07);
+}
+
+
+.hm-empty-content h2{
+
+    font-size:20px;
+
+    color:var(--dark);
+}
+
+
+.hm-empty-content p{
+
+    margin-top:9px;
+
+    line-height:1.7;
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+
+/* ==========================================================
+                        BADGE
+========================================================== */
+
+.hm-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    background:var(--secondary-light);
+
+    color:#16845b;
+
+    font-size:10px;
+
+    font-weight:700;
+}
+
+
+/* ==========================================================
+                        BUTTONS
+========================================================== */
+
+.hm-button{
+
+    border:0;
+
+    min-height:42px;
+
+    padding:0 18px;
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:8px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease,
+        background .15s ease;
+}
+
+
+.hm-button:hover{
+
+    transform:translateY(-1px);
+}
+
+
+.hm-button-primary{
+
+    background:
+        linear-gradient(
+            135deg,
+            #0d6efd,
+            #0b63d8
+        );
+
+    color:#ffffff;
+
+    box-shadow:
+        0 7px 18px rgba(13,110,253,.18);
+}
+
+
+.hm-button-primary:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #0b63d8,
+            #0957c1
+        );
+
+    box-shadow:
+        0 9px 22px rgba(13,110,253,.24);
+}
+
+
+.hm-button-secondary{
+
+    background:#f4f7fb;
+
+    color:#52657d;
+
+    border:
+        1px solid var(--border);
+}
+
+
+.hm-button-secondary:hover{
+
+    background:#edf3fa;
+
+    border-color:#d3dfed;
+}
+
+
+/* ==========================================================
+                        FORM ELEMENTS
+========================================================== */
+
+.hm-form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:7px;
+}
+
+
+.hm-form-label{
+
+    font-size:11px;
+
+    font-weight:700;
+
+    color:#40556f;
+}
+
+
+.hm-form-control{
+
+    width:100%;
+
+    height:43px;
+
+    padding:0 13px;
+
+    border:
+        1px solid #d9e4f0;
+
+    border-radius:10px;
+
+    background:#ffffff;
+
+    color:#263b55;
+
+    outline:none;
+
+    font-family:inherit;
+
+    font-size:12px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+
+.hm-form-control:hover{
+
+    border-color:#c8d8e9;
+}
+
+
+.hm-form-control:focus{
+
+    border-color:#0d6efd;
+
+    box-shadow:
+        0 0 0 3px rgba(13,110,253,.08);
+}
+
+
+.hm-form-control:disabled{
+
+    background:#f4f7fa;
+
+    color:#8b98a8;
+
+    cursor:not-allowed;
+}
+
+
+/* ==========================================================
+                    TABLE WRAPPER
+========================================================== */
+
+.hm-table-wrapper{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:13px;
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#c4d4e7 #f5f8ff;
+}
+
+
+.hm-table-wrapper::-webkit-scrollbar{
+
+    height:7px;
+}
+
+
+.hm-table-wrapper::-webkit-scrollbar-track{
+
+    background:#f5f8ff;
+
+    border-radius:10px;
+}
+
+
+.hm-table-wrapper::-webkit-scrollbar-thumb{
+
+    background:#c4d4e7;
+
+    border-radius:10px;
+}
+
+
+.hm-table-wrapper::-webkit-scrollbar-thumb:hover{
+
+    background:#9fb6d0;
+}
+
+
+.hm-table{
+
+    width:100%;
+
+    min-width:850px;
+
+    border-collapse:collapse;
+}
+
+
+.hm-table th{
+
+    padding:13px 14px;
+
+    background:
+        #f5f8fd;
+
+    border-bottom:
+        1px solid var(--border);
+
+    color:#62758d;
+
+    font-size:10px;
+
+    font-weight:800;
+
+    text-align:left;
+
+    white-space:nowrap;
+}
+
+
+.hm-table td{
+
+    padding:12px 14px;
+
+    border-bottom:
+        1px solid #edf2f7;
+
+    color:#42566d;
+
+    font-size:11px;
+}
+
+
+.hm-table tbody tr:last-child td{
+
+    border-bottom:0;
+}
+
+
+.hm-table tbody tr{
+
+    transition:
+        background .15s ease;
+}
+
+
+.hm-table tbody tr:hover{
+
+    background:#f8fbff;
+}
+
+
+/* ==========================================================
+                SCHEDULE SPECIFIC STYLES
+========================================================== */
+
+.hm-schedule-page,
+.hm-leave-page,
+.hm-special-page{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+}
+
+
+/* ==========================================================
+                        INTRO
+========================================================== */
+
+.hm-schedule-intro{
+
+    padding:23px 25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f7faff
+        );
+}
+
+
+.hm-schedule-intro-icon{
+
+    width:50px;
+    height:50px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf3ff,
+            #eefaf5
+        );
+
+    color:var(--primary);
+
+    font-size:21px;
+
+    border:
+        1px solid #dfebf7;
+}
+
+
+.hm-schedule-intro h2{
+
+    font-size:17px;
+
+    color:var(--dark);
+}
+
+
+.hm-schedule-intro p{
+
+    margin-top:5px;
+
+    color:var(--muted);
+
+    font-size:11px;
+}
+
+
+/* ==========================================================
+                    CREATE FORM
+========================================================== */
+
+.hm-schedule-form{
+
+    padding:25px;
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr auto;
+
+    align-items:end;
+
+    gap:18px;
+}
+
+
+.hm-field-help{
+
+    color:#8a98a9;
+
+    font-size:9px;
+
+    line-height:1.4;
+}
+
+
+.hm-create-button-wrap{
+
+    display:flex;
+
+    align-items:flex-end;
+}
+
+
+/* ==========================================================
+                    TABLE HEADER
+========================================================== */
+
+.hm-table-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+}
+
+
+.hm-edit-status{
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    background:#fff7e7;
+
+    color:#bd7c16;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+}
+
+
+/* ==========================================================
+                    WEEKLY EDITOR
+========================================================== */
+
+.hm-weekly-editor{
+
+    display:block;
+}
+
+
+.hm-table-section{
+
+    padding:22px 25px 25px;
+}
+
+
+.hm-selected-hospital{
+
+    margin-bottom:15px;
+
+    padding:11px 14px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    border-radius:10px;
+
+    background:#f2f7fd;
+
+    color:#71839a;
+
+    font-size:10px;
+
+    border:
+        1px solid #e1ebf5;
+}
+
+
+.hm-selected-hospital i{
+
+    color:var(--primary);
+}
+
+
+.hm-selected-hospital strong{
+
+    color:#29496d;
+}
+
+
+/* ==========================================================
+                        DAY
+========================================================== */
+
+.hm-day-name{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+
+.hm-day-number{
+
+    width:27px;
+    height:27px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:8px;
+
+    background:var(--primary-light);
+
+    color:var(--primary);
+
+    font-size:10px;
+
+    font-weight:800;
+}
+
+
+.hm-day-name strong{
+
+    color:#334e68;
+
+    font-size:11px;
+}
+
+
+/* ==========================================================
+                    SLOT INPUT
+========================================================== */
+
+.hm-slot-input{
+
+    width:110px;
+    height:35px;
+
+    padding:0 8px;
+
+    border:
+        1px solid #d9e4f0;
+
+    border-radius:8px;
+
+    background:#ffffff;
+
+    color:#344c66;
+
+    font-family:inherit;
+
+    font-size:10px;
+
+    outline:none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.hm-slot-input:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(13,110,253,.07);
+}
+
+
+/* ==========================================================
+                    DESCRIPTION
+========================================================== */
+
+.hm-description-select{
+
+    width:175px;
+    height:35px;
+
+    padding:0 8px;
+
+    border:
+        1px solid #d9e4f0;
+
+    border-radius:8px;
+
+    background:#ffffff;
+
+    color:#455d75;
+
+    font-family:inherit;
+
+    font-size:10px;
+
+    outline:none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.hm-description-select:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(13,110,253,.07);
+}
+
+
+/* ==========================================================
+                        SWITCH
+========================================================== */
+
+.hm-switch{
+
+    position:relative;
+
+    width:38px;
+    height:21px;
+
+    display:inline-block;
+}
+
+
+.hm-switch input{
+
+    opacity:0;
+
+    width:0;
+    height:0;
+}
+
+
+.hm-switch-slider{
+
+    position:absolute;
+
+    inset:0;
+
+    cursor:pointer;
+
+    border-radius:30px;
+
+    background:#d7e0ea;
+
+    transition:.2s ease;
+}
+
+
+.hm-switch-slider::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:15px;
+    height:15px;
+
+    left:3px;
+    top:3px;
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    box-shadow:
+        0 2px 5px rgba(0,0,0,.12);
+
+    transition:.2s ease;
+}
+
+
+.hm-switch input:checked
++ .hm-switch-slider{
+
+    background:var(--primary);
+}
+
+
+.hm-switch input:checked
++ .hm-switch-slider::before{
+
+    transform:translateX(17px);
+}
+
+
+/* ==========================================================
+                        DAY OFF
+========================================================== */
+
+.hm-weekly-table tr.hm-day-off{
+
+    background:#fff7f8;
+}
+
+
+.hm-weekly-table tr.hm-day-off
+.hm-day-number{
+
+    background:#ffe9ed;
+
+    color:#d04b63;
+}
+
+
+.hm-weekly-table tr.hm-day-off
+.hm-slot-input,
+.hm-weekly-table tr.hm-day-off
+.hm-description-select{
+
+    opacity:.45;
+}
+
+
+/* ==========================================================
+                    TABLE ACTIONS
+========================================================== */
+
+.hm-table-actions{
+
+    margin-top:20px;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+
+/* ==========================================================
+                    SAVED SCHEDULES
+========================================================== */
+
+.hm-saved-schedules{
+
+    padding:20px 25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+}
+
+
+.hm-saved-schedule-card{
+
+    padding:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:13px;
+
+    background:#fbfdff;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+
+.hm-saved-schedule-card:hover{
+
+    border-color:#cbddef;
+
+    box-shadow:
+        0 7px 20px rgba(22,58,107,.07);
+
+    transform:translateY(-1px);
+}
+
+
+.hm-saved-schedule-main{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+
+.hm-hospital-icon{
+
+    width:43px;
+    height:43px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf3ff,
+            #eefaf5
+        );
+
+    color:var(--primary);
+
+    border:
+        1px solid #dfebf7;
+}
+
+
+.hm-saved-schedule-main h3{
+
+    color:#29496d;
+
+    font-size:13px;
+}
+
+
+.hm-saved-schedule-main p{
+
+    margin-top:4px;
+
+    color:#8190a2;
+
+    font-size:10px;
+}
+
+
+.hm-saved-schedule-main strong{
+
+    color:#51677f;
+}
+
+
+.hm-schedule-actions{
+
+    display:flex;
+
+    gap:7px;
+
+    flex-wrap:wrap;
+
+    justify-content:flex-end;
+}
+
+
+.hm-button-danger{
+
+    background:#fff1f3;
+
+    color:#d04d65;
+
+    border:
+        1px solid #f5d5db;
+}
+
+
+.hm-button-danger:hover{
+
+    background:#ffe6ea;
+
+    border-color:#efc3cc;
+}
+
+
+/* ==========================================================
+                    EMPTY SCHEDULE
+========================================================== */
+
+.hm-no-schedules{
+
+    min-height:130px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    color:#9aa8b8;
+}
+
+
+.hm-no-schedules i{
+
+    margin-bottom:9px;
+
+    color:#b7c5d4;
+
+    font-size:23px;
+}
+
+
+.hm-no-schedules p{
+
+    font-size:11px;
+}
+
+
+/* ==========================================================
+                        LEAVE FORM
+========================================================== */
+
+.hm-leave-form{
+
+    padding:25px;
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr 1.5fr;
+
+    gap:18px;
+}
+
+
+.hm-leave-options{
+
+    padding:
+        0 25px 25px;
+}
+
+
+.hm-leave-options-title{
+
+    margin-bottom:13px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+
+.hm-leave-options-title span{
+
+    font-size:11px;
+
+    font-weight:800;
+
+    color:#405a75;
+}
+
+
+.hm-leave-options-title small{
+
+    color:#9aa7b6;
+
+    font-size:9px;
+}
+
+
+.hm-leave-checkboxes{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:10px;
+}
+
+
+.hm-check-card{
+
+    min-height:73px;
+
+    padding:12px;
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:9px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:11px;
+
+    background:#ffffff;
+
+    cursor:pointer;
+
+    transition:
+        border-color .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.hm-check-card:hover{
+
+    border-color:#bfd3eb;
+
+    background:#fbfdff;
+
+    box-shadow:
+        0 5px 15px rgba(22,58,107,.05);
+}
+
+
+.hm-check-card input{
+
+    margin-top:2px;
+
+    accent-color:var(--primary);
+}
+
+
+.hm-check-card strong{
+
+    display:block;
+
+    color:#405a73;
+
+    font-size:10px;
+}
+
+
+.hm-check-card small{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:#9aa7b5;
+
+    font-size:8px;
+
+    line-height:1.4;
+}
+
+
+.hm-whole-day-card{
+
+    background:#fffafa;
+}
+
+
+/* ==========================================================
+                    SPECIAL FORM
+========================================================== */
+
+.hm-special-form{
+
+    padding:25px;
+
+    display:grid;
+
+    grid-template-columns:
+        1.2fr .8fr .8fr 1.5fr;
+
+    gap:18px;
+}
+
+
+/* ==========================================================
+                    EMPTY TABLE
+========================================================== */
+
+.hm-table-empty{
+
+    height:130px;
+
+    text-align:center !important;
+
+    color:#9ca9b8 !important;
+}
+
+
+.hm-table-empty i{
+
+    margin-right:7px;
+
+    color:#b6c3d0;
+}
+
+
+/* ==========================================================
+                    SECTION LOADER
+========================================================== */
+
+.hm-section-loader{
+
+    min-height:420px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:13px;
+
+    color:#8a9aab;
+
+    font-size:11px;
+}
+
+
+.hm-loader-spinner{
+
+    width:32px;
+    height:32px;
+
+    border:
+        3px solid #dce8f5;
+
+    border-top-color:
+        var(--primary);
+
+    border-radius:50%;
+
+    animation:
+        hmSpin .8s linear infinite;
+}
+
+
+@keyframes hmSpin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* ==========================================================
+                        ERROR
+========================================================== */
+
+.hm-error-card{
+
+    min-height:420px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+}
+
+
+.hm-error-icon{
+
+    width:65px;
+    height:65px;
+
+    margin-bottom:17px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    background:#fff0f2;
+
+    color:#d04d65;
+
+    font-size:25px;
+}
+
+
+.hm-error-card h2{
+
+    font-size:18px;
+
+    color:var(--dark);
+}
+
+
+.hm-error-card p{
+
+    margin:7px 0 17px;
+
+    color:var(--muted);
+
+    font-size:11px;
+}
+
+
+/* ==========================================================
+                    RESPONSIVE
+========================================================== */
+
+@media(max-width:1100px){
+
+    .hm-schedule-form{
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .hm-create-button-wrap{
+
+        grid-column:1 / -1;
+    }
+
+    .hm-leave-checkboxes{
+
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .hm-special-form{
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+}
+
+
+@media(max-width:900px){
+
+    .hm-sidebar{
+
+        width:230px;
+        min-width:230px;
+    }
+
+    .hm-main{
+
+        width:calc(100% - 230px);
+
+        margin-left:230px;
+    }
+
+    .hm-topbar{
+
+        padding:
+            18px 22px;
+    }
+
+    .hm-content{
+
+        padding:22px;
+    }
+
+}
+
+
+@media(max-width:800px){
+
+    .hm-leave-form{
+
+        grid-template-columns:1fr;
+    }
+
+    .hm-leave-checkboxes{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .hm-saved-schedule-card{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .hm-schedule-actions{
+
+        justify-content:flex-start;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .hm-sidebar{
+
+        width:70px;
+        min-width:70px;
+    }
+
+    .hm-sidebar-header{
+
+        padding:18px 13px;
+    }
+
+    .hm-logo{
+
+        justify-content:center;
+    }
+
+    .hm-logo > div:last-child{
+
+        display:none;
+    }
+
+    .hm-doctor-mini-profile{
+
+        margin:15px 9px;
+
+        justify-content:center;
+
+        padding:9px;
+    }
+
+    .hm-doctor-info{
+
+        display:none;
+    }
+
+    .hm-nav-label,
+    .hm-nav-text,
+    .hm-nav-arrow,
+    .hm-sidebar-footer,
+    .hm-submenu{
+
+        display:none;
+    }
+
+    .hm-nav-item{
+
+        justify-content:center;
+
+        padding:0;
+    }
+
+    .hm-main{
+
+        width:calc(100% - 70px);
+
+        margin-left:70px;
+    }
+
+    .hm-topbar{
+
+        align-items:flex-start;
+    }
+
+    .hm-page-heading p{
+
+        display:none;
+    }
+
+    .hm-current-date{
+
+        display:none;
+    }
+
+    .hm-content{
+
+        padding:18px 14px;
+    }
+
+}
+
+
+@media(max-width:550px){
+
+    .hm-schedule-form{
+
+        grid-template-columns:1fr;
+    }
+
+    .hm-create-button-wrap{
+
+        grid-column:auto;
+    }
+
+    .hm-leave-checkboxes{
+
+        grid-template-columns:1fr;
+    }
+
+    .hm-special-form{
+
+        grid-template-columns:1fr;
+    }
+
+}
+/* ==========================================================
+                VIEW SCHEDULE
+========================================================== */
+
+.hm-view-schedule-card{
+    margin-top:24px;
+}
+
+.hm-view-schedule-card .hm-table-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.hm-view-schedule-card .hm-card-title p{
+    margin-top:4px;
+}
+
+.hm-view-schedule-card .hm-card-title p strong{
+    color:var(--dark);
+}
+
+.hm-view-schedule-card .hm-table td{
+    vertical-align:middle;
+}
+
+.hm-view-schedule-card .hm-table td > span{
+    color:var(--muted);
+}
+/* ==========================================================
+            OPD BOOKING TIME RANGE
+========================================================== */
+
+.hm-time-range{
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+}
+
+.hm-time-field{
+    flex:1;
+}
+
+.hm-time-label{
+    display:block;
+    margin-bottom:6px;
+    font-size:11px;
+    font-weight:600;
+    color:var(--muted);
+}
+
+.hm-time-arrow{
+    width:30px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--primary);
+    font-size:13px;
+    flex-shrink:0;
+}
+
+
+/* ==========================================================
+            WEEKLY SLOT TIME RANGE
+========================================================== */
+
+.hm-slot-time-range{
+    min-width:170px;
+    display:flex;
+    align-items:flex-end;
+    gap:5px;
+}
+
+.hm-slot-time-field{
+    flex:1;
+    min-width:0;
+}
+
+.hm-slot-time-field > span{
+    display:block;
+    margin-bottom:4px;
+    font-size:9px;
+    font-weight:600;
+    color:var(--muted);
+}
+
+.hm-slot-time-field .hm-slot-input{
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+}
+
+.hm-slot-arrow{
+    width:18px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--primary);
+    font-size:10px;
+    flex-shrink:0;
+}
+
+
+/* ==========================================================
+            VIEW SLOT RANGE
+========================================================== */
+
+.hm-view-slot-range{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    white-space:nowrap;
+    font-size:12px;
+    font-weight:600;
+    color:var(--text);
+}
+
+.hm-view-slot-range i{
+    color:var(--primary);
+    font-size:10px;
+}
+
+
+/* ==========================================================
+            RESPONSIVE
+========================================================== */
+
+@media(max-width:900px){
+
+    .hm-time-range{
+        gap:8px;
+    }
+
+    .hm-slot-time-range{
+        min-width:160px;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .hm-time-range{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .hm-time-arrow{
+        display:none;
+    }
+
+    .hm-slot-time-range{
+        min-width:150px;
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .hm-slot-arrow{
+        display:none;
+    }
+
+}
+/* ==========================================================
+            WEEKLY TIMINGS TABLE
+            IMPROVED SPACING
+========================================================== */
+
+/*
+    Keep horizontal scrolling INSIDE the table.
+    The main page will not become horizontally scrollable.
+*/
+
+.hm-table-wrapper{
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+}
+
+
+/*
+    Give the weekly table enough width.
+*/
+
+.hm-weekly-table{
+    width:100%;
+    min-width:1450px;
+    table-layout:fixed;
+}
+
+
+/*
+    Week Day
+*/
+
+.hm-weekly-table th:nth-child(1),
+.hm-weekly-table td:nth-child(1){
+
+    width:170px;
+
+}
+
+
+/*
+    Slot 1–4
+*/
+
+.hm-weekly-table th:nth-child(2),
+.hm-weekly-table td:nth-child(2),
+.hm-weekly-table th:nth-child(3),
+.hm-weekly-table td:nth-child(3),
+.hm-weekly-table th:nth-child(4),
+.hm-weekly-table td:nth-child(4),
+.hm-weekly-table th:nth-child(5),
+.hm-weekly-table td:nth-child(5){
+
+    width:235px;
+
+}
+
+
+/*
+    Description
+*/
+
+.hm-weekly-table th:nth-child(6),
+.hm-weekly-table td:nth-child(6){
+
+    width:220px;
+
+}
+
+
+/*
+    Off Day
+*/
+
+.hm-weekly-table th:nth-child(7),
+.hm-weekly-table td:nth-child(7){
+
+    width:110px;
+
+}
+
+
+/* ==========================================================
+            TABLE CELL SPACING
+========================================================== */
+
+.hm-weekly-table th{
+    padding:15px 14px;
+    font-size:12px;
+    white-space:nowrap;
+}
+
+.hm-weekly-table td{
+    padding:16px 14px;
+    vertical-align:middle;
+}
+
+
+/* ==========================================================
+            SLOT TIME RANGE
+========================================================== */
+
+.hm-slot-time-range{
+
+    width:100%;
+    min-width:205px;
+
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+
+    gap:7px;
+
+}
+
+
+.hm-slot-time-field{
+
+    flex:1;
+    min-width:0;
+
+}
+
+
+.hm-slot-time-field > span{
+
+    display:block;
+
+    margin-bottom:5px;
+
+    font-size:10px;
+    font-weight:600;
+
+    color:var(--muted);
+
+    text-transform:uppercase;
+    letter-spacing:.3px;
+
+}
+
+
+.hm-slot-time-field .hm-slot-input{
+
+    width:100%;
+    min-width:0;
+
+    height:38px;
+
+    padding:0 7px;
+
+    font-size:11px;
+
+    box-sizing:border-box;
+
+}
+
+
+.hm-slot-arrow{
+
+    width:18px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    color:var(--primary);
+
+    font-size:10px;
+
+}
+
+
+/* ==========================================================
+            DESCRIPTION SELECT
+========================================================== */
+
+.hm-weekly-table .hm-description-select{
+
+    width:100%;
+    min-width:180px;
+
+    height:40px;
+
+    padding:0 10px;
+
+    font-size:11px;
+
+}
+
+
+/* ==========================================================
+            DAY NAME
+========================================================== */
+
+.hm-day-name{
+
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    white-space:nowrap;
+
+}
+
+
+.hm-day-name strong{
+
+    font-size:13px;
+    font-weight:600;
+
+}
+
+
+.hm-day-number{
+
+    width:30px;
+    height:30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    border-radius:8px;
+
+    background:var(--primary-light);
+
+    color:var(--primary);
+
+    font-size:11px;
+    font-weight:700;
+
+}
+
+
+/* ==========================================================
+            OFF DAY
+========================================================== */
+
+.hm-weekly-table td:last-child{
+
+    text-align:center;
+
+}
+
+
+/* ==========================================================
+            TABLE SCROLLBAR
+========================================================== */
+
+.hm-table-wrapper::-webkit-scrollbar{
+
+    height:8px;
+
+}
+
+.hm-table-wrapper::-webkit-scrollbar-track{
+
+    background:#eef3f9;
+
+    border-radius:10px;
+
+}
+
+.hm-table-wrapper::-webkit-scrollbar-thumb{
+
+    background:#b7c7da;
+
+    border-radius:10px;
+
+}
+
+.hm-table-wrapper::-webkit-scrollbar-thumb:hover{
+
+    background:#94abc4;
+
+}
+
+
+/* ==========================================================
+            MOBILE
+========================================================== */
+
+@media(max-width:900px){
+
+    .hm-weekly-table{
+
+        min-width:1400px;
+
+    }
+
+}
+/* ==========================================================
+            DOCTOR PROFILE
+========================================================== */
+
+.hm-top-avatar-button{
+    border:0;
+    cursor:pointer;
+    font:inherit;
+    transition:all .2s ease;
+}
+
+.hm-top-avatar-button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 18px rgba(13,110,253,.18);
+}
+
+
+/* ==========================================================
+            PROFILE HEADER
+========================================================== */
+
+.hm-profile-header-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 8px 25px rgba(22,58,107,.05);
+}
+
+.hm-profile-header-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.hm-profile-large-avatar{
+    width:78px;
+    height:78px;
+    border-radius:18px;
+    background:var(--primary-light);
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:31px;
+    flex-shrink:0;
+}
+
+.hm-profile-header-info{
+    min-width:0;
+}
+
+.hm-profile-label{
+    display:block;
+    margin-bottom:5px;
+    color:var(--primary);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.7px;
+}
+
+.hm-profile-header-info h2{
+    margin:0 0 4px;
+    color:var(--dark);
+    font-size:24px;
+    font-weight:700;
+}
+
+.hm-profile-header-info p{
+    margin:0 0 10px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.hm-profile-meta{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.hm-profile-meta span{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.hm-profile-meta i{
+    color:var(--primary);
+}
+
+
+/* ==========================================================
+            PROFILE CARD
+========================================================== */
+
+.hm-profile-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:20px;
+    box-shadow:0 7px 22px rgba(22,58,107,.04);
+}
+
+.hm-profile-card-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding-bottom:17px;
+    margin-bottom:18px;
+    border-bottom:1px solid #edf2f7;
+}
+
+.hm-profile-card-icon{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--primary-light);
+    color:var(--primary);
+    flex-shrink:0;
+}
+
+.hm-profile-card-header h3{
+    margin:0 0 3px;
+    color:var(--dark);
+    font-size:16px;
+    font-weight:700;
+}
+
+.hm-profile-card-header p{
+    margin:0;
+    color:var(--muted);
+    font-size:12px;
+}
+
+
+/* ==========================================================
+            PROFILE FIELD GRID
+========================================================== */
+
+.hm-profile-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap:16px;
+}
+
+.hm-profile-field{
+    min-width:0;
+    padding:15px 16px;
+    border:1px solid #edf2f7;
+    border-radius:11px;
+    background:#fbfdff;
+}
+
+.hm-profile-field-full{
+    grid-column:1 / -1;
+}
+
+.hm-profile-field-label{
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.35px;
+}
+
+.hm-profile-field strong{
+    display:block;
+    color:var(--text);
+    font-size:13px;
+    line-height:1.55;
+    font-weight:600;
+}
+
+
+/* ==========================================================
+            TWO COLUMN AREA
+========================================================== */
+
+.hm-profile-two-column{
+    display:grid;
+    grid-template-columns:
+        minmax(0, .8fr)
+        minmax(0, 1.2fr);
+    gap:20px;
+    align-items:stretch;
+}
+
+.hm-profile-two-column .hm-profile-card{
+    margin-bottom:20px;
+}
+
+
+/* ==========================================================
+            PAN
+========================================================== */
+
+.hm-profile-document-number{
+    padding:20px;
+    border:1px solid #edf2f7;
+    border-radius:11px;
+    background:#fbfdff;
+}
+
+.hm-profile-document-number span{
+    display:block;
+    margin-bottom:8px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+}
+
+.hm-profile-document-number strong{
+    color:var(--dark);
+    font-size:20px;
+    letter-spacing:1px;
+}
+
+.hm-profile-document-preview{
+    min-height:130px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px dashed #cdd9e8;
+    border-radius:11px;
+    background:#f9fbfe;
+    overflow:hidden;
+}
+
+.hm-profile-document-placeholder{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    color:var(--muted);
+    text-align:center;
+}
+
+.hm-profile-document-placeholder i{
+    margin-bottom:3px;
+    color:var(--primary);
+    font-size:26px;
+}
+
+.hm-profile-document-placeholder span{
+    color:var(--text);
+    font-size:12px;
+    font-weight:600;
+}
+
+.hm-profile-document-placeholder small{
+    color:var(--muted);
+    font-size:10px;
+}
+
+
+/* ==========================================================
+            LANGUAGES
+========================================================== */
+
+.hm-profile-language-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.hm-profile-language{
+    display:inline-flex;
+    align-items:center;
+    padding:6px 10px;
+    border-radius:20px;
+    background:var(--primary-light);
+    color:var(--primary-dark);
+    font-size:11px;
+    font-weight:600;
+}
+
+
+/* ==========================================================
+            TABLE
+========================================================== */
+
+.hm-profile-table-wrapper{
+    width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+}
+
+.hm-profile-table{
+    width:100%;
+    min-width:700px;
+    border-collapse:collapse;
+}
+
+.hm-profile-table th{
+    padding:13px 14px;
+    background:#f7faff;
+    border-bottom:1px solid var(--border);
+    color:var(--muted);
+    font-size:10px;
+    font-weight:700;
+    text-align:left;
+    text-transform:uppercase;
+    letter-spacing:.35px;
+    white-space:nowrap;
+}
+
+.hm-profile-table td{
+    padding:14px;
+    border-bottom:1px solid #edf2f7;
+    color:var(--text);
+    font-size:12px;
+    vertical-align:middle;
+}
+
+.hm-profile-table tbody tr:last-child td{
+    border-bottom:0;
+}
+
+.hm-profile-table tbody tr:hover{
+    background:#fbfdff;
+}
+
+.hm-profile-table td strong{
+    color:var(--dark);
+    font-weight:600;
+}
+
+.hm-profile-view-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:7px 10px;
+    border:1px solid #dbe7f4;
+    border-radius:7px;
+    background:#fff;
+    color:var(--primary);
+    font-size:10px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .2s ease;
+}
+
+.hm-profile-view-button:hover{
+    background:var(--primary-light);
+    border-color:#c9dcf5;
+}
+
+.hm-profile-empty-row{
+    padding:30px !important;
+    color:var(--muted) !important;
+    text-align:center;
+}
+
+
+/* ==========================================================
+            CERTIFICATES
+========================================================== */
+
+.hm-profile-certificates{
+    display:grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap:14px;
+}
+
+.hm-profile-certificate-card{
+    min-height:145px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:18px;
+    border:1px solid #e6edf5;
+    border-radius:12px;
+    background:#fbfdff;
+    text-align:center;
+}
+
+.hm-profile-certificate-icon{
+    width:44px;
+    height:44px;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--secondary-light);
+    color:var(--secondary);
+    font-size:18px;
+}
+
+.hm-profile-certificate-card strong{
+    color:var(--dark);
+    font-size:12px;
+    line-height:1.45;
+}
+
+
+/* ==========================================================
+            EMPTY STATE
+========================================================== */
+
+.hm-profile-empty{
+    color:var(--muted);
+    font-size:12px;
+}
+
+
+/* ==========================================================
+            RESPONSIVE
+========================================================== */
+
+@media(max-width:1100px){
+
+    .hm-profile-grid{
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .hm-profile-two-column{
+        grid-template-columns:1fr;
+    }
+
+    .hm-profile-certificates{
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .hm-profile-header-card{
+        padding:18px;
+    }
+
+    .hm-profile-header-left{
+        align-items:flex-start;
+    }
+
+    .hm-profile-large-avatar{
+        width:62px;
+        height:62px;
+        font-size:25px;
+    }
+
+    .hm-profile-header-info h2{
+        font-size:19px;
+    }
+
+    .hm-profile-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hm-profile-field-full{
+        grid-column:auto;
+    }
+
+    .hm-profile-certificates{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+
+/* All documents - match the existing profile card design */
+
+#doctorAllDocuments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#doctorAllDocuments .hm-profile-document-card {
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e0eafa;
+    border-radius: 17px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 18px rgba(24, 64, 120, 0.04);
+}
+
+#doctorAllDocuments .hm-profile-section-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+#doctorAllDocuments .hm-profile-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eaf3ff;
+    color: #0875ff;
+    font-size: 19px;
+}
+
+#doctorAllDocuments .hm-profile-section-header h3 {
+    margin: 0 0 5px;
+    color: #10396d;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#doctorAllDocuments .hm-profile-section-header p {
+    margin: 0;
+    color: #72849e;
+    font-size: 12px;
+}
+
+#doctorAllDocuments .hm-profile-divider {
+    height: 1px;
+    background: #e9eff7;
+    margin: 18px 0;
+}
+
+#doctorAllDocuments .hm-profile-document-number-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    background: #fbfdff;
+    border: 1px solid #edf2f8;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+#doctorAllDocuments .hm-profile-document-number-box span {
+    color: #647b98;
+    font-size: 11px;
+}
+
+#doctorAllDocuments .hm-profile-document-number-box strong {
+    color: #10396d;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+#doctorAllDocuments .hm-profile-document-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    padding: 18px;
+    background: #f8fbff;
+    border: 1px dashed #cbdcf4;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+#doctorAllDocuments .hm-profile-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #ffffff;
+    color: #0866e8;
+    border: 1px solid #d3e2fb;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#doctorAllDocuments .hm-profile-view-button:hover {
+    background: #eaf3ff;
+}
+
+#doctorAllDocuments .hm-profile-document-preview p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    #doctorAllDocuments {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.hm-document-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(10, 27, 52, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.hm-document-modal-content {
+    width: min(850px, 95vw);
+    max-height: 90vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.hm-document-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    border-bottom: 1px solid #e5edf7;
+}
+
+.hm-document-modal-header h3 {
+    margin: 0;
+    color: #10396d;
+    font-size: 18px;
+}
+
+.hm-document-close {
+    border: 0;
+    background: transparent;
+    color: #334155;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.hm-document-modal-body {
+    min-height: 200px;
+    padding: 22px;
+    text-align: center;
+}
+
+#documentModalImage {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    height: auto;
+    margin: auto;
+    object-fit: contain;
+}
+
+.hm-document-loading,
+#documentModalError {
+    padding: 40px 10px;
+    color: #64748b;
+}
+
+.hm-profile-view-button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+/* Document popup size and close button fix */
+.hm-document-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999 !important;
+    background: rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.hm-document-modal-content {
+    width: min(500px, 92vw) !important;
+    max-width: 500px !important;
+    max-height: 85vh !important;
+    overflow: auto;
+    margin: auto;
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.hm-document-modal-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    position: relative;
+    background: #fff;
+}
+
+.hm-document-modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.hm-document-close {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f1f5f9 !important;
+    color: #111827 !important;
+    font-size: 28px !important;
+    line-height: 1;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+.hm-document-close:hover {
+    background: #e2e8f0 !important;
+}
+
+.hm-document-modal-body {
+    min-height: 100px;
+    padding: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#documentModalImage {
+    display: block;
+    max-width: 100% !important;
+    max-height: 58vh !important;
+    width: auto;
+    height: auto;
+    margin: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .hm-document-modal-content {
+        width: 94vw !important;
+        max-width: 94vw !important;
+    }
+
+    #documentModalImage {
+        max-height: 55vh !important;
+    }
+}
+
+

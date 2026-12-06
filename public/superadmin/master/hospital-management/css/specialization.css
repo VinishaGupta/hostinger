@@ -1,0 +1,693 @@
+
+/* ==========================================================
+        DOCTOR SPECIALIZATION MANAGEMENT
+========================================================== */
+
+.specialization-section {
+    width: 100%;
+    min-width: 0;
+    position: relative;
+    padding-bottom: 25px;
+    color: #243447;
+}
+
+
+/* ==========================================================
+                    INTRODUCTION
+========================================================== */
+
+.specialization-intro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
+}
+
+.specialization-intro-icon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e6f5f5;
+    color: #087f8c;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.specialization-intro-content h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #163a46;
+}
+
+.specialization-intro-content p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #718096;
+}
+
+
+/* ==========================================================
+                    INFORMATION NOTICE
+========================================================== */
+
+.specialization-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    margin-bottom: 22px;
+    background: #eff8ff;
+    border: 1px solid #cfe8fa;
+    border-radius: 10px;
+    color: #17618b;
+}
+
+.specialization-notice > i {
+    margin-top: 3px;
+    font-size: 17px;
+}
+
+.specialization-notice p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+                    MAIN CARD
+========================================================== */
+
+.specialization-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+    overflow: hidden;
+}
+
+.specialization-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.specialization-card-header h3 {
+    margin: 0 0 6px;
+    color: #163a46;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.specialization-card-header p {
+    margin: 0;
+    color: #8793a2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.specialization-count {
+    white-space: nowrap;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #e8f5f5;
+    color: #087f8c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+                    TABLE HEADER
+========================================================== */
+
+.specialization-table-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    padding: 15px 24px;
+    background: #f7f9fb;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.specialization-table-header div {
+    color: #536477;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+                    SPECIALIZATION ROWS
+========================================================== */
+
+.specialization-list {
+    width: 100%;
+}
+
+.specialization-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf0f4;
+    transition: background 0.2s ease;
+}
+
+.specialization-row:last-child {
+    border-bottom: none;
+}
+
+.specialization-row:hover {
+    background: #fbfdfd;
+}
+
+
+/* ==========================================================
+                    FIELD GROUPS
+========================================================== */
+
+.specialization-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.specialization-field label {
+    display: none;
+    margin-bottom: 7px;
+    color: #536477;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.specialization-field input {
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 0 13px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #243447;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.specialization-field input:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.09);
+}
+
+.specialization-field input::placeholder {
+    color: #a4afbd;
+}
+
+
+/* ==========================================================
+                LOCKED ENGLISH SPECIALIZATION
+========================================================== */
+
+.specialization-field input.specialization-locked {
+    background: #f1f4f7;
+    border-color: #e1e6ec;
+    color: #526174;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.specialization-english-wrapper {
+    position: relative;
+}
+
+.specialization-english-wrapper input {
+    padding-right: 38px;
+}
+
+.specialization-lock-icon {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    color: #8995a4;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+
+/* ==========================================================
+                    FOOTER
+========================================================== */
+
+.specialization-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 24px;
+    background: #fbfcfd;
+    border-top: 1px solid #edf0f4;
+}
+
+.specialization-footer p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #7c8999;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.specialization-footer p i {
+    color: #087f8c;
+}
+
+
+/* ==========================================================
+                    SAVE BUTTON
+========================================================== */
+
+.specialization-save-button {
+    min-width: 155px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: #087f8c;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.specialization-save-button:hover:not(:disabled) {
+    background: #066b76;
+    box-shadow: 0 4px 10px rgba(8, 127, 140, 0.18);
+    transform: translateY(-1px);
+}
+
+.specialization-save-button:disabled {
+    background: #a9c4c7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.specialization-save-button.saving {
+    opacity: 0.8;
+    cursor: wait;
+}
+
+
+/* ==========================================================
+                    LOADING
+========================================================== */
+
+.specialization-loading {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #8290a0;
+    font-size: 13px;
+}
+
+.specialization-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #e1eeee;
+    border-top-color: #087f8c;
+    border-radius: 50%;
+    animation: specializationSpin 0.8s linear infinite;
+}
+
+@keyframes specializationSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================================
+                    EMPTY / ERROR STATES
+========================================================== */
+
+.specialization-empty,
+.specialization-error {
+    padding: 45px 20px;
+    text-align: center;
+    color: #8290a0;
+}
+
+.specialization-empty i,
+.specialization-error i {
+    display: block;
+    margin-bottom: 13px;
+    font-size: 32px;
+}
+
+.specialization-empty i {
+    color: #9aabb9;
+}
+
+.specialization-error i {
+    color: #d97757;
+}
+
+.specialization-empty h3,
+.specialization-error h3 {
+    margin: 0 0 8px;
+    color: #34465a;
+    font-size: 16px;
+}
+
+.specialization-empty p,
+.specialization-error p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.specialization-retry-button {
+    margin-top: 16px;
+    padding: 9px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #087f8c;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+                    TOAST NOTIFICATION
+========================================================== */
+
+.specialization-toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    max-width: calc(100vw - 40px);
+    padding: 14px 20px;
+    background: #ffffff;
+    border: 1px solid #dce9e4;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+}
+
+.specialization-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.specialization-toast i {
+    color: #16a36a;
+    font-size: 19px;
+}
+
+.specialization-toast.error {
+    border-color: #f0d4d4;
+}
+
+.specialization-toast.error i {
+    color: #dc5555;
+}
+
+
+/* ==========================================================
+                    TABLET RESPONSIVE
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .specialization-table-header,
+    .specialization-row {
+        gap: 12px;
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .specialization-field input {
+        font-size: 12px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+}
+
+
+/* ==========================================================
+                    MOBILE RESPONSIVE
+========================================================== */
+
+@media (max-width: 650px) {
+
+    .specialization-intro {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .specialization-intro-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 19px;
+    }
+
+    .specialization-intro-content h2 {
+        font-size: 16px;
+    }
+
+    .specialization-intro-content p {
+        font-size: 12px;
+    }
+
+    .specialization-notice {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .specialization-notice p {
+        font-size: 12px;
+    }
+
+    .specialization-card-header {
+        align-items: flex-start;
+        padding: 18px 15px;
+    }
+
+    .specialization-card-header h3 {
+        font-size: 15px;
+    }
+
+    .specialization-count {
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+
+    .specialization-table-header {
+        display: none;
+    }
+
+    .specialization-row {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 15px;
+    }
+
+    .specialization-field label {
+        display: block;
+    }
+
+    .specialization-field input {
+        height: 43px;
+        font-size: 13px;
+    }
+
+    .specialization-footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 17px 15px;
+    }
+
+    .specialization-footer p {
+        font-size: 11px;
+    }
+
+    .specialization-save-button {
+        width: 100%;
+    }
+
+    .specialization-toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        justify-content: center;
+        max-width: none;
+    }
+
+}
+
+
+/* ==========================================================
+                    SMALL MOBILE
+========================================================== */
+
+@media (max-width: 380px) {
+
+    .specialization-card-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .specialization-intro {
+        align-items: flex-start;
+    }
+
+}
+/* ======================================================
+   ADDITIONAL SPECIALIZATION DESCRIPTIONS
+====================================================== */
+
+.specialization-description-section {
+    margin-top: 28px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.specialization-description-heading {
+    margin-bottom: 22px;
+}
+
+.specialization-description-heading h3 {
+    margin: 0 0 7px;
+    color: #102b35;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.specialization-description-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.specialization-description-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.specialization-description-field {
+    min-width: 0;
+}
+
+.specialization-description-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.specialization-description-label label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.specialization-char-count {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.specialization-description-input {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    border: 1px solid #dbe3e8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #102b35;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.specialization-description-input:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.10);
+}
+
+.specialization-description-input::placeholder {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 650px) {
+    .specialization-description-section {
+        padding: 17px;
+    }
+
+    .specialization-description-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+}
+
+@media (max-width: 380px) {
+    .specialization-description-label {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+}

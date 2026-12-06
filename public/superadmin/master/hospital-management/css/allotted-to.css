@@ -1,0 +1,839 @@
+/* ==========================================================
+   ALLOTTED TO
+========================================================== */
+
+.hm-allotted-page{
+    width:100%;
+}
+
+
+/* ==========================================================
+   INTRO
+========================================================== */
+
+.hm-allotted-intro{
+    background:#ffffff;
+    border:1px solid #e4eaee;
+    border-radius:16px;
+
+    padding:24px 26px;
+    margin-bottom:18px;
+
+    box-shadow:0 10px 35px rgba(16,42,51,0.07);
+}
+
+.hm-allotted-kicker{
+    display:block;
+
+    margin-bottom:6px;
+
+    color:#087f8c;
+
+    font-size:11px;
+    font-weight:700;
+
+    letter-spacing:0.08em;
+}
+
+.hm-allotted-intro h2{
+    margin:0;
+
+    color:#1d2939;
+
+    font-size:24px;
+    font-weight:700;
+}
+
+.hm-allotted-intro p{
+    margin:7px 0 0;
+
+    color:#667085;
+
+    font-size:14px;
+    line-height:1.6;
+}
+
+
+/* ==========================================================
+   INFORMATION
+========================================================== */
+
+.hm-allotted-info{
+    display:flex;
+    align-items:flex-start;
+
+    gap:13px;
+
+    margin-bottom:22px;
+    padding:16px 18px;
+
+    background:#e8f7f8;
+    border:1px solid #c9e9eb;
+    border-radius:12px;
+}
+
+.hm-allotted-info-icon{
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    background:#087f8c;
+    color:#ffffff;
+
+    border-radius:9px;
+
+    font-size:16px;
+}
+
+.hm-allotted-info strong{
+    display:block;
+
+    margin-bottom:3px;
+
+    color:#05636d;
+
+    font-size:14px;
+}
+
+.hm-allotted-info p{
+    margin:0;
+
+    color:#4f6f75;
+
+    font-size:13px;
+    line-height:1.5;
+}
+
+
+/* ==========================================================
+   HOSPITAL LIST
+========================================================== */
+
+.hm-allotted-hospitals{
+    display:flex;
+    flex-direction:column;
+
+    gap:14px;
+}
+
+
+/* ==========================================================
+   HOSPITAL CARD
+========================================================== */
+
+.hm-allotted-hospital{
+    overflow:hidden;
+
+    background:#ffffff;
+
+    border:1px solid #e4eaee;
+    border-radius:14px;
+
+    box-shadow:0 6px 24px rgba(16,42,51,0.05);
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.hm-allotted-hospital.open{
+    border-color:#b8dfe2;
+
+    box-shadow:0 8px 28px rgba(16,42,51,0.08);
+}
+
+
+/* ==========================================================
+   HOSPITAL HEADER
+========================================================== */
+
+.hm-allotted-hospital-header{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+
+    padding:18px 20px;
+
+    border:0;
+    background:#ffffff;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    font-family:inherit;
+}
+
+.hm-allotted-hospital-header:hover{
+    background:#f8fcfc;
+}
+
+
+/* ==========================================================
+   HOSPITAL ICON
+========================================================== */
+
+.hm-allotted-hospital-icon{
+    width:44px;
+    height:44px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    background:#e8f7f8;
+    color:#087f8c;
+
+    border-radius:11px;
+
+    font-size:20px;
+}
+
+
+/* ==========================================================
+   HOSPITAL INFORMATION
+========================================================== */
+
+.hm-allotted-hospital-main{
+    flex:1;
+    min-width:0;
+}
+
+.hm-allotted-hospital-name-row{
+    display:flex;
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:9px;
+}
+
+.hm-allotted-hospital-name{
+    color:#1d2939;
+
+    font-size:15px;
+    font-weight:700;
+}
+
+.hm-allotted-hospital-code{
+    display:inline-flex;
+    align-items:center;
+
+    padding:3px 8px;
+
+    background:#f1f5f7;
+    color:#667085;
+
+    border-radius:6px;
+
+    font-size:11px;
+    font-weight:700;
+}
+
+.hm-allotted-opd-summary{
+    margin-top:5px;
+
+    color:#667085;
+
+    font-size:12px;
+}
+
+.hm-allotted-opd-summary strong{
+    color:#05636d;
+}
+
+
+/* ==========================================================
+   CHEVRON
+========================================================== */
+
+.hm-allotted-chevron{
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+
+    background:#f4f7f8;
+    color:#667085;
+
+    border-radius:8px;
+
+    transition:
+        transform .25s ease,
+        background .2s ease,
+        color .2s ease;
+}
+
+.hm-allotted-hospital.open
+.hm-allotted-chevron{
+    transform:rotate(180deg);
+
+    background:#e8f7f8;
+    color:#087f8c;
+}
+
+
+/* ==========================================================
+   EXPANDED CONTENT
+========================================================== */
+
+.hm-allotted-hospital-content{
+    display:none;
+
+    padding:20px;
+
+    background:#fbfcfd;
+
+    border-top:1px solid #e4eaee;
+}
+
+.hm-allotted-hospital.open
+.hm-allotted-hospital-content{
+    display:block;
+}
+
+
+/* ==========================================================
+   SECTION TITLE
+========================================================== */
+
+.hm-allotted-section-title{
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+
+    margin:0 0 12px;
+
+    color:#1d2939;
+
+    font-size:14px;
+    font-weight:700;
+}
+
+.hm-allotted-section-title i{
+    color:#087f8c;
+}
+
+
+/* ==========================================================
+   WEEKLY SCHEDULE SCROLL
+========================================================== */
+
+.hm-allotted-schedule-wrapper{
+    width:100%;
+
+    max-height:285px;
+
+    overflow-y:auto;
+    overflow-x:auto;
+
+    margin-bottom:24px;
+
+    background:#ffffff;
+
+    border:1px solid #e4eaee;
+    border-radius:10px;
+}
+
+
+/* ==========================================================
+   SCHEDULE TABLE
+========================================================== */
+
+.hm-allotted-schedule-table{
+    width:100%;
+
+    min-width:650px;
+
+    border-collapse:collapse;
+}
+
+.hm-allotted-schedule-table th{
+    position:sticky;
+    top:0;
+    z-index:2;
+
+    padding:11px 13px;
+
+    background:#f5f8fa;
+
+    border-bottom:1px solid #e4eaee;
+
+    color:#475467;
+
+    font-size:11px;
+    font-weight:700;
+
+    text-align:left;
+
+    white-space:nowrap;
+}
+
+.hm-allotted-schedule-table td{
+    padding:11px 13px;
+
+    border-bottom:1px solid #edf1f3;
+
+    color:#344054;
+
+    font-size:12px;
+
+    white-space:nowrap;
+}
+
+.hm-allotted-schedule-table tbody tr:last-child td{
+    border-bottom:0;
+}
+
+.hm-allotted-schedule-table tbody tr:hover{
+    background:#fbfdfd;
+}
+
+.hm-allotted-day{
+    color:#1d2939 !important;
+    font-weight:700;
+}
+
+.hm-allotted-slot.empty{
+    color:#98a2b3;
+}
+
+
+/* ==========================================================
+   STAFF HEADER
+========================================================== */
+
+.hm-allotted-staff-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:12px;
+
+    margin-bottom:12px;
+}
+
+.hm-allotted-select-all{
+    padding:5px 0;
+
+    border:0;
+    background:transparent;
+
+    color:#087f8c;
+
+    font-family:inherit;
+
+    font-size:12px;
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.hm-allotted-select-all:hover{
+    color:#05636d;
+}
+
+
+/* ==========================================================
+   STAFF SCROLL
+========================================================== */
+
+.hm-allotted-staff-wrapper{
+    width:100%;
+
+    max-height:300px;
+
+    overflow-y:auto;
+    overflow-x:auto;
+
+    background:#ffffff;
+
+    border:1px solid #e4eaee;
+    border-radius:10px;
+}
+
+
+/* ==========================================================
+   STAFF TABLE
+========================================================== */
+
+.hm-allotted-staff-table{
+    width:100%;
+
+    min-width:600px;
+
+    border-collapse:collapse;
+}
+
+.hm-allotted-staff-table th{
+    position:sticky;
+    top:0;
+    z-index:2;
+
+    padding:11px 13px;
+
+    background:#f5f8fa;
+
+    border-bottom:1px solid #e4eaee;
+
+    color:#475467;
+
+    font-size:11px;
+    font-weight:700;
+
+    text-align:left;
+}
+
+.hm-allotted-staff-table td{
+    padding:12px 13px;
+
+    border-bottom:1px solid #edf1f3;
+
+    color:#344054;
+
+    font-size:12px;
+}
+
+.hm-allotted-staff-table tbody tr:last-child td{
+    border-bottom:0;
+}
+
+.hm-allotted-staff-table tbody tr:hover{
+    background:#fbfdfd;
+}
+
+
+/* ==========================================================
+   SELECTED STAFF
+========================================================== */
+
+.hm-allotted-staff-table tbody tr.allotted-staff-row{
+    background:#f0fafb;
+}
+
+.hm-allotted-staff-table tbody tr.allotted-staff-row:hover{
+    background:#eaf7f8;
+}
+
+
+/* ==========================================================
+   CHECKBOX
+========================================================== */
+
+.hm-allotted-checkbox{
+    width:16px;
+    height:16px;
+
+    accent-color:#087f8c;
+
+    cursor:pointer;
+}
+
+
+/* ==========================================================
+   STAFF NAME
+========================================================== */
+
+.hm-allotted-staff-name{
+    color:#1d2939;
+
+    font-weight:600;
+}
+
+.hm-allotted-choice-id{
+    color:#667085;
+
+    font-family:monospace;
+
+    font-size:11px;
+}
+
+
+/* ==========================================================
+   ROLE
+========================================================== */
+
+.hm-allotted-role{
+    display:inline-flex;
+
+    padding:4px 8px;
+
+    background:#f1f5f7;
+    color:#475467;
+
+    border-radius:6px;
+
+    font-size:10px;
+    font-weight:700;
+}
+
+
+/* ==========================================================
+   SAVE AREA
+========================================================== */
+
+.hm-allotted-save-area{
+    display:flex;
+    justify-content:flex-end;
+
+    margin-top:16px;
+}
+
+.hm-allotted-save-btn{
+    padding:10px 17px;
+
+    border:0;
+    border-radius:8px;
+
+    background:#087f8c;
+    color:#ffffff;
+
+    font-family:inherit;
+
+    font-size:12px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        background .2s ease,
+        transform .15s ease;
+}
+
+.hm-allotted-save-btn:hover{
+    background:#05636d;
+}
+
+.hm-allotted-save-btn:active{
+    transform:translateY(1px);
+}
+
+.hm-allotted-save-btn:disabled{
+    opacity:.65;
+    cursor:not-allowed;
+}
+
+
+/* ==========================================================
+   NO STAFF
+========================================================== */
+
+.hm-allotted-no-staff{
+    padding:25px;
+
+    color:#667085;
+
+    text-align:center;
+
+    font-size:12px;
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.hm-allotted-empty{
+    padding:50px 25px;
+
+    background:#ffffff;
+
+    border:1px solid #e4eaee;
+    border-radius:14px;
+
+    text-align:center;
+
+    box-shadow:0 6px 24px rgba(16,42,51,0.04);
+}
+
+.hm-allotted-empty-icon{
+    width:52px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 14px;
+
+    background:#e8f7f8;
+    color:#087f8c;
+
+    border-radius:12px;
+
+    font-size:22px;
+}
+
+.hm-allotted-empty h3{
+    margin:0;
+
+    color:#1d2939;
+
+    font-size:16px;
+}
+
+.hm-allotted-empty p{
+    max-width:500px;
+
+    margin:8px auto 0;
+
+    color:#667085;
+
+    font-size:13px;
+    line-height:1.6;
+}
+
+
+/* ==========================================================
+   LOADING
+========================================================== */
+
+.hm-allotted-loading{
+    min-height:150px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:10px;
+
+    color:#667085;
+
+    font-size:13px;
+}
+
+.hm-allotted-spinner{
+    width:20px;
+    height:20px;
+
+    border:2px solid #dcebed;
+    border-top-color:#087f8c;
+
+    border-radius:50%;
+
+    animation:hmAllottedSpin .8s linear infinite;
+}
+
+@keyframes hmAllottedSpin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* ==========================================================
+   MESSAGE
+========================================================== */
+
+.hm-allotted-message{
+    margin-top:16px;
+
+    padding:12px 15px;
+
+    border-radius:8px;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+.hm-allotted-message.success{
+    background:#eaf8f2;
+    border:1px solid #c6ead9;
+
+    color:#117a50;
+}
+
+.hm-allotted-message.error{
+    background:#fff0f2;
+    border:1px solid #f1c9d0;
+
+    color:#b8324b;
+}
+
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+.hm-allotted-schedule-wrapper::-webkit-scrollbar,
+.hm-allotted-staff-wrapper::-webkit-scrollbar{
+    width:7px;
+    height:7px;
+}
+
+.hm-allotted-schedule-wrapper::-webkit-scrollbar-track,
+.hm-allotted-staff-wrapper::-webkit-scrollbar-track{
+    background:#f1f4f5;
+}
+
+.hm-allotted-schedule-wrapper::-webkit-scrollbar-thumb,
+.hm-allotted-staff-wrapper::-webkit-scrollbar-thumb{
+    background:#c5d5d8;
+    border-radius:10px;
+}
+
+.hm-allotted-schedule-wrapper::-webkit-scrollbar-thumb:hover,
+.hm-allotted-staff-wrapper::-webkit-scrollbar-thumb:hover{
+    background:#9ebfc3;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:768px){
+
+    .hm-allotted-intro{
+        padding:20px;
+    }
+
+    .hm-allotted-hospital-header{
+        padding:15px;
+        gap:12px;
+    }
+
+    .hm-allotted-hospital-icon{
+        width:38px;
+        height:38px;
+        font-size:17px;
+    }
+
+    .hm-allotted-hospital-content{
+        padding:15px;
+    }
+
+    .hm-allotted-hospital-name{
+        font-size:14px;
+    }
+
+    .hm-allotted-opd-summary{
+        font-size:11px;
+    }
+
+    .hm-allotted-save-area{
+        display:block;
+    }
+
+    .hm-allotted-save-btn{
+        width:100%;
+    }
+
+}
