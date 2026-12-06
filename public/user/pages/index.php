@@ -54,6 +54,15 @@ $medicalFirmTypesStmt = mysqli_prepare(
      LIMIT 1"
 );
 
+// Fetch selected facilities from hospital_facilities
+$facilitiesStmt = mysqli_prepare(
+    $con,
+    "SELECT selected_facilities
+     FROM hospital_facilities
+     WHERE LOWER(TRIM(registration_number)) = LOWER(TRIM(?))
+     LIMIT 1"
+);
+
 $query = "
     SELECT *
     FROM medical_firm_registrations
@@ -168,6 +177,51 @@ if ($result && mysqli_num_rows($result) > 0) {
             }
         }
 
+        // Fetch all selected facilities from hospital_facilities (same cleaning as facilities.php)
+        $selectedFacilities = [];
+
+        if ($registrationNumber !== "" && $facilitiesStmt) {
+
+            mysqli_stmt_bind_param(
+                $facilitiesStmt,
+                "s",
+                $registrationNumber
+            );
+
+            if (mysqli_stmt_execute($facilitiesStmt)) {
+
+                $facResult = mysqli_stmt_get_result($facilitiesStmt);
+                $facRow = $facResult
+                    ? mysqli_fetch_assoc($facResult)
+                    : null;
+
+                if ($facRow && !empty($facRow["selected_facilities"])) {
+                    $decodedFacilities = json_decode(
+                        $facRow["selected_facilities"],
+                        true
+                    );
+
+                    if (is_array($decodedFacilities)) {
+                        foreach ($decodedFacilities as $facItem) {
+                            $rawVal = trim((string) $facItem);
+                            if ($rawVal === '') {
+                                continue;
+                            }
+
+                            // Remove leading numbering such as "2. ICU" or "1 OPD" or "11. Pharmacy"
+                            $cleanName = trim(
+                                preg_replace('/^\d+[\.\s]+/', '', $rawVal)
+                            );
+
+                            if ($cleanName !== '' && !in_array($cleanName, $selectedFacilities, true)) {
+                                $selectedFacilities[] = $cleanName;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // Default image when no published Photo Bank image is available.
         $hospitalImage = "../best-hospital-in-bangalore.jpg";
 
@@ -230,6 +284,7 @@ if ($result && mysqli_num_rows($result) > 0) {
             "name"                    => $firmName,
             "type"                    => $type,
             "location"                => $location,
+            "facilities"              => $selectedFacilities,
             "is_open_24_hours"        => isset($row["is_open_24_hours"]) && (int)$row["is_open_24_hours"] === 1,
             "image"                   => $hospitalImage,
             "image_alt"               => $firmName,
@@ -250,6 +305,10 @@ if ($result && mysqli_num_rows($result) > 0) {
         mysqli_stmt_close($medicalFirmTypesStmt);
     }
 
+    if ($facilitiesStmt) {
+        mysqli_stmt_close($facilitiesStmt);
+    }
+
 } else {
 
     // Fallback mock records if the hospital table is empty or unavailable.
@@ -259,6 +318,7 @@ if ($result && mysqli_num_rows($result) > 0) {
             "name"                    => "Silver Line Clinics",
             "type"                    => "Clinic • Private",
             "location"                => "Sadar, Nagpur",
+            "facilities"              => ["OPD", "Pharmacy"],
             "is_open_24_hours"        => false,
             "image"                   => "../best-hospital-in-bangalore.jpg",
             "image_alt"               => "Modern multi-story clinic building with glass windows and professional branding in Nagpur.",
@@ -270,6 +330,7 @@ if ($result && mysqli_num_rows($result) > 0) {
             "name"                    => "Life Care Multi Speciality",
             "type"                    => "Multi Speciality",
             "location"                => "Hinjewadi, Pune",
+            "facilities"              => ["OPD", "ICU"],
             "is_open_24_hours"        => true,
             "image"                   => "../best-hospital-in-bangalore.jpg",
             "image_alt"               => "Large suburban multi-speciality hospital complex with a dedicated trauma center in Pune.",
@@ -288,6 +349,10 @@ if ($result && mysqli_num_rows($result) > 0) {
 
     if ($medicalFirmTypesStmt) {
         mysqli_stmt_close($medicalFirmTypesStmt);
+    }
+
+    if ($facilitiesStmt) {
+        mysqli_stmt_close($facilitiesStmt);
     }
 }
 
@@ -532,60 +597,35 @@ $carouselHospitals = array_merge(
     >
 
     <style>
-        /* Sleek thin scrollbar for blue & green tags container */
-        .thin-tag-scroll {
-            scrollbar-width: thin;
-            scrollbar-color: rgba(0, 61, 155, 0.28) transparent;
+        /* High-visibility scrollbar for tag / card scroll areas */
+        .thin-tag-scroll,
+        .custom-scrollbar {
+            scrollbar-width: auto;
+            scrollbar-color: #003d9b #e2e8f0;
         }
 
-        .thin-tag-scroll::-webkit-scrollbar {
-            width: 5px;
+        .thin-tag-scroll::-webkit-scrollbar,
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 10px;
         }
 
-        .thin-tag-scroll::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .thin-tag-scroll::-webkit-scrollbar-thumb {
-            background-color: rgba(0, 61, 155, 0.28);
+        .thin-tag-scroll::-webkit-scrollbar-track,
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e2e8f0;
             border-radius: 9999px;
         }
 
-        .thin-tag-scroll::-webkit-scrollbar-thumb:hover {
-            background-color: rgba(0, 61, 155, 0.48);
+        .thin-tag-scroll::-webkit-scrollbar-thumb,
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #0052cc;
+            border: 2px solid #e2e8f0;
+            border-radius: 9999px;
         }
-        
-        /* High-visibility scrollbar for tag / card scroll areas */
-.thin-tag-scroll,
-.custom-scrollbar {
-    scrollbar-width: auto; /* thicker in Firefox */
-    scrollbar-color: #003d9b #e2e8f0;
-}
 
-.thin-tag-scroll::-webkit-scrollbar,
-.custom-scrollbar::-webkit-scrollbar {
-    width: 10px;
-}
-
-.thin-tag-scroll::-webkit-scrollbar-track,
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: #e2e8f0;
-    border-radius: 9999px;
-}
-
-.thin-tag-scroll::-webkit-scrollbar-thumb,
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #0052cc;
-    border: 2px solid #e2e8f0;
-    border-radius: 9999px;
-}
-
-.thin-tag-scroll::-webkit-scrollbar-thumb:hover,
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: #003d9b;
-}
-        
-        
+        .thin-tag-scroll::-webkit-scrollbar-thumb:hover,
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #003d9b;
+        }
     </style>
 
 </head>
@@ -907,16 +947,28 @@ fetch("user-instructions.php")
                             <!-- CARD CONTENT -->
                             <div class="p-5 pb-6 flex-grow flex flex-col min-w-0">
 
-                                <!-- TYPE & 24H STATUS -->
+                                <!-- TYPE, SELECTED FACILITIES & 24H STATUS -->
                                 <div class="mb-3 flex items-start justify-between gap-3 flex-shrink-0">
 
-                                    <!-- Left: Short Name, Title & Location -->
+                                    <!-- Left: Short Name + Selected Facilities, Title & Location -->
                                     <div class="min-w-0 flex-1">
-                                        <span
-                                            class="text-label-sm font-label-sm text-secondary uppercase tracking-widest block truncate"
-                                        >
-                                            <?= htmlspecialchars($hospital["type"]) ?>
-                                        </span>
+                                        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                                            <span
+                                                class="text-label-sm font-label-sm text-secondary uppercase tracking-widest truncate"
+                                            >
+                                                <?= htmlspecialchars($hospital["type"]) ?>
+                                            </span>
+
+                                            <?php if (!empty($hospital["facilities"])): ?>
+                                                <?php foreach ($hospital["facilities"] as $facilityBadge): ?>
+                                                    <span
+                                                        class="px-2 py-0.5 bg-surface-container text-primary rounded-md text-[11px] font-semibold flex-shrink-0"
+                                                    >
+                                                        <?= htmlspecialchars($facilityBadge, ENT_QUOTES, "UTF-8") ?>
+                                                    </span>
+                                                <?php endforeach; ?>
+                                            <?php endif; ?>
+                                        </div>
 
                                         <h3
                                             class="text-headline-md font-headline-md text-on-surface mt-1 leading-tight line-clamp-2"
@@ -959,7 +1011,7 @@ fetch("user-instructions.php")
 
                                 <!-- SCROLLABLE BLUE & GREEN TAGS CONTAINER -->
                                 <div
-                                    class="max-h-20 overflow-y-auto thin-tag-scroll pr-1.5 mb-3 space-y-1.5 min-w-0"
+                                    class="max-h-24 overflow-y-auto thin-tag-scroll pr-3 mb-4 space-y-1.5 min-w-0"
                                     onmousedown="event.stopPropagation();"
                                 >
 
@@ -976,40 +1028,19 @@ fetch("user-instructions.php")
                                             <?php endforeach; ?>
                                         </div>
                                     <?php endif; ?>
-                                    
-                                    <!-- HOSPITAL & CLINIC CATEGORY TAGS (GREEN) -->
-<?php if (!empty($hospital["medical_firm_categories"])): ?>
-    <?php
-        $firmTypeChips = [];
-        foreach ($hospital["medical_firm_categories"] as $categoryStr) {
-            // Extracts "Hospital" or "Clinic" before " - "
-            $parts = explode(" - ", (string)$categoryStr, 2);
-            $chipLabel = trim($parts[0]);
-            if ($chipLabel !== "" && !in_array($chipLabel, $firmTypeChips, true)) {
-                $firmTypeChips[] = $chipLabel;
-            }
-        }
-    ?>
-    <div class="flex flex-wrap gap-1.5">
-        <?php foreach ($firmTypeChips as $chip): ?>
-            <span
-                title="<?= htmlspecialchars($chip, ENT_QUOTES, "UTF-8") ?>"
-                class="max-w-full truncate rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[11px] font-semibold text-emerald-700"
-            >
-                <?= htmlspecialchars($chip, ENT_QUOTES, "UTF-8") ?>
-            </span>
-        <?php endforeach; ?>
-    </div>
-<?php endif; ?>
 
                                     <!-- HOSPITAL & CLINIC CATEGORY TAGS (GREEN) -->
                                     <?php if (!empty($hospital["medical_firm_categories"])): ?>
                                         <?php
+                                            $firmTypeChips = [];
                                             $allCategoryTags = [];
                                             foreach ($hospital["medical_firm_categories"] as $categoryStr) {
-                                                $parts = explode(" - ", $categoryStr, 2);
+                                                $parts = explode(" - ", (string)$categoryStr, 2);
+                                                $prefix = trim($parts[0]);
+                                                if ($prefix !== "" && !in_array($prefix, $firmTypeChips, true)) {
+                                                    $firmTypeChips[] = $prefix;
+                                                }
                                                 if (count($parts) === 2) {
-                                                    $prefix = trim($parts[0]);
                                                     $items = array_filter(array_map("trim", explode(",", $parts[1])));
                                                     foreach ($items as $item) {
                                                         $allCategoryTags[] = $prefix . ": " . $item;
@@ -1020,6 +1051,15 @@ fetch("user-instructions.php")
                                             }
                                         ?>
                                         <div class="flex flex-wrap gap-1.5">
+                                            <?php foreach ($firmTypeChips as $chip): ?>
+                                                <span
+                                                    title="<?= htmlspecialchars($chip, ENT_QUOTES, "UTF-8") ?>"
+                                                    class="max-w-full truncate rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[11px] font-semibold text-emerald-700"
+                                                >
+                                                    <?= htmlspecialchars($chip, ENT_QUOTES, "UTF-8") ?>
+                                                </span>
+                                            <?php endforeach; ?>
+
                                             <?php foreach ($allCategoryTags as $tag): ?>
                                                 <span
                                                     title="<?= htmlspecialchars($tag, ENT_QUOTES, "UTF-8") ?>"
@@ -1031,13 +1071,6 @@ fetch("user-instructions.php")
                                         </div>
                                     <?php endif; ?>
 
-                                </div>
-
-                                <!-- SERVICES -->
-                                <div class="flex flex-wrap gap-2 mb-3 flex-shrink-0">
-                                    <span class="px-2 py-1 bg-surface-container text-primary rounded-md text-label-sm">
-                                        OPD
-                                    </span>
                                 </div>
 
                                 <!-- DETAILS BUTTON (PINNED AT BOTTOM) -->
