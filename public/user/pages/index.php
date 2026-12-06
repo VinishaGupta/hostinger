@@ -555,6 +555,36 @@ $carouselHospitals = array_merge(
             background-color: rgba(0, 61, 155, 0.48);
         }
         
+        /* High-visibility scrollbar for tag / card scroll areas */
+.thin-tag-scroll,
+.custom-scrollbar {
+    scrollbar-width: auto; /* thicker in Firefox */
+    scrollbar-color: #003d9b #e2e8f0;
+}
+
+.thin-tag-scroll::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
+    width: 10px;
+}
+
+.thin-tag-scroll::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 9999px;
+}
+
+.thin-tag-scroll::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #0052cc;
+    border: 2px solid #e2e8f0;
+    border-radius: 9999px;
+}
+
+.thin-tag-scroll::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #003d9b;
+}
+        
         
     </style>
 
