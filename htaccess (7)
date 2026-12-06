@@ -1,0 +1,5 @@
+# RewriteEngine On
+
+# # Bounce back to dashboard.php if navigating back to sign-in from inside the app
+# RewriteCond %{HTTP_REFERER} livtara\.in/(dashboard|booked-opd-slots|user|digi|hospital-reception-portal) [NC]
+# RewriteRule ^(authentication/)?sign[-_]in\.php$ /dashboard.php [R=302,L,NC]
