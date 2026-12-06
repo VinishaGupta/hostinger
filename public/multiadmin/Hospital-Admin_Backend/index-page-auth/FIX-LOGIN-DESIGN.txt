@@ -1,0 +1,7 @@
+This version replaces login.php with a self-contained responsive design.
+It does not depend on Metronic CSS, image files, or other asset paths.
+Upload the contents of index-page-auth into:
+public_html/multiadmin/Hospital-Admin_Backend/index-page-auth/
+Overwrite the existing login.php when prompted.
+Keep the other PHP files in this folder.
+Before testing, set INDEX_AUTH_EMAIL and INDEX_AUTH_SMTP_PASSWORD in config.php.

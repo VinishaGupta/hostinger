@@ -1,0 +1,66 @@
+/* ==========================================
+   MENU GRID
+========================================== */
+
+.menu-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:30px;
+
+}
+
+/* ==========================================
+   MENU CARD
+========================================== */
+
+.menu-card{
+
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    text-decoration:none;
+    color:#222;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    transition:.3s;
+
+}
+
+.menu-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(37,99,235,.2);
+
+    border-left:6px solid #2563eb;
+
+}
+
+.card-icon{
+
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#eff6ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+
+}
+
+.menu-card h2{
+
+    font-size:25px;
+    margin-bottom:8px;
+
+}
+
+.menu-card p{
+
+    color:#64748b;
+
+}

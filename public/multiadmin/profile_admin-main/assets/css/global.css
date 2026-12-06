@@ -1,0 +1,58 @@
+/* ===================================
+   RESET
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===================================
+   BODY
+=================================== */
+
+body{
+    font-family:
+        "Segoe UI",
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+
+    background:#f4f7fb;
+
+    color:#1e293b;
+
+    min-height:100vh;
+}
+
+/* ===================================
+   LINKS
+=================================== */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ===================================
+   BUTTONS
+=================================== */
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+/* ===================================
+   INPUTS
+=================================== */
+
+input,
+select{
+    outline:none;
+}
+html, body{
+    overflow-x: hidden;
+}

@@ -1,0 +1,3 @@
+# RewriteEngine On
+
+# RewriteRule ^(?:index\.php)?$ index-page-auth/gate.php [END]

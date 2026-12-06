@@ -1,0 +1,21 @@
+Add the following rules to the EXISTING .htaccess file in:
+public_html/multiadmin/Hospital-Admin_Backend/
+
+Do not overwrite an existing .htaccess file. If one exists, add these lines
+near the top, after any existing RewriteEngine On (or add RewriteEngine On
+if it is not already present):
+
+RewriteEngine On
+RewriteRule ^(?:index\.php)?$ index-page-auth/gate.php [END]
+
+This routes requests for /Hospital-Admin_Backend/ and /Hospital-Admin_Backend/index.php
+through the separate authentication gate. The original index.php remains unchanged
+and is included by gate.php after successful OTP authentication.
+
+If your server does not support the [END] flag, replace [END] with [L].
+If the directory URL is not used, you can use the narrower rule:
+RewriteRule ^index\.php$ index-page-auth/gate.php [L]
+
+Important: test this on the live site after backing up the current .htaccess.
+The rewrite rule must be in Hospital-Admin_Backend/.htaccess, NOT inside
+index-page-auth/.htaccess.

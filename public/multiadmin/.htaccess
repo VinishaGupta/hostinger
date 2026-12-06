@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteBase /multiadmin/
+
+# Allow direct access to otp-auth files without looping
+RewriteRule ^otp-auth/ - [L]
+
+# Main MultiAdmin root opens OTP login
+RewriteRule ^$ /multiadmin/otp-auth/login.php [R=302,L]
+
+# Redirect old sign-in and sign-up URLs to OTP login (DO NOT block index.php here)
+RewriteRule ^(sign-in\.php|sign_in\.php|sign-up\.php)$ /multiadmin/otp-auth/login.php [R=302,L,NC]

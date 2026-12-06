@@ -1,0 +1,650 @@
+/* =========================================
+   PHOTO BANK
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.photo-bank-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 25px 35px 50px;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-section {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 8px 24px;
+    background: #2864e8;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #1d55cf;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 30px 40px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    color: #164da0;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* =========================================
+   MAIN LAYOUT (FORCE SINGLE COLUMN FULL WIDTH)
+========================================= */
+
+.photo-bank-grid {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 25px !important;
+}
+
+/* =========================================
+   SECTION CARD
+========================================= */
+
+.section-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px 35px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.section-title {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.section-icon {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #eef5ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.section-title-content {
+    min-width: 0;
+}
+
+.section-title h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.section-title p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   4-COLUMN CHARGE ROW (REGISTRATION & RENEWAL)
+========================================= */
+
+.registration-charge-row {
+    width: 100%;
+    display: grid;
+    /* Keeps all 4 items strictly in 1 single horizontal row on desktop */
+    grid-template-columns: minmax(0, 1.4fr) minmax(70px, 0.65fr) minmax(0, 1.2fr) minmax(0, 1.35fr);
+    gap: 18px;
+    align-items: end;
+}
+
+.renewal-charge-row {
+    margin-top: 22px;
+}
+
+.charge-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.charge-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   FORM CONTROLS & INPUTS
+========================================= */
+
+.form-group {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.input-suffix {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #d8dee9;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172033;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: #2864e8;
+    box-shadow: 0 0 0 3px rgba(40, 100, 232, 0.12);
+}
+
+.with-prefix {
+    padding-left: 36px;
+}
+
+.with-suffix {
+    padding-right: 70px;
+}
+
+.form-control:read-only {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.total-input {
+    font-weight: 600;
+}
+
+/* =========================================
+   INFO HELPER BOX
+========================================= */
+
+.info-box {
+    width: 100%;
+    padding: 14px 18px;
+    background: #f1f6fd;
+    border-radius: 10px;
+    color: #3b5884;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* =========================================
+   CALCULATION BOX
+========================================= */
+
+.calculation-box {
+    margin-top: 12px;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.calculation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.calculation-row strong {
+    color: #172033;
+}
+
+.calculation-total {
+    padding-top: 12px;
+    margin-top: 6px;
+    border-top: 1px solid #e2e8f0;
+    color: #2864e8;
+}
+
+.calculation-total strong {
+    color: #2864e8;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    padding: 14px 20px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.data-table td {
+    padding: 14px 20px;
+    color: #475569;
+    font-size: 14px;
+    border-bottom: 1px solid #edf0f4;
+    vertical-align: middle;
+}
+
+.amount-cell {
+    font-weight: 600;
+    color: #172033 !important;
+}
+
+.duration-cell {
+    line-height: 1.5;
+}
+
+.duration-label {
+    color: #334155;
+    font-weight: 600;
+}
+
+.duration-value {
+    color: #475569;
+}
+
+.total-row td {
+    background: #f4f8ff;
+    color: #164da0 !important;
+    font-weight: 700;
+}
+
+/* =========================================
+   BUTTON ACTIONS
+========================================= */
+
+.button-area {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-save {
+    background: #2864e8;
+    color: #ffffff;
+}
+
+.btn-save:hover {
+    background: #1d55cf;
+}
+
+/* =========================================
+   SAVE MESSAGE
+========================================= */
+
+.save-message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    font-size: 14px;
+}
+
+.save-message.show {
+    display: block;
+}
+
+.save-message.error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+/* =========================================
+   RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+    .registration-charge-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .photo-bank-container {
+        padding: 15px;
+    }
+
+    .page-header {
+        padding: 22px 20px;
+    }
+
+    .section-card {
+        padding: 20px;
+    }
+
+    .registration-charge-row {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* OPD row matching the exact 4-column alignment of Registration */
+.opd-charge-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(75px, 0.65fr) minmax(0, 1.2fr) minmax(0, 1.35fr);
+    gap: 18px;
+    align-items: end;
+}
+
+/* Tablet responsiveness */
+@media (max-width: 900px) {
+    .opd-charge-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .opd-charge-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Container */
+.section-card.photo-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Header */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.section-icon {
+    font-size: 26px;
+}
+
+.section-title-content h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.section-title-content p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 2px 0 0;
+}
+
+/* 2-Column Grid Layout matching the screenshot */
+.photo-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 40px;
+    row-gap: 20px;
+}
+
+/* Label Styling */
+.photo-form-grid .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.label-badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.sub-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+/* Input Fields */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .form-control {
+    width: 100%;
+    height: 42px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: #1e293b;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrapper .form-control::placeholder {
+    color: #94a3b8;
+}
+
+.input-wrapper .form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.input-wrapper .form-control.with-prefix {
+    padding-left: 28px;
+}
+
+.input-wrapper .form-control.with-suffix {
+    padding-right: 28px;
+}
+
+.input-prefix {
+    position: absolute;
+    left: 10px;
+    font-size: 14px;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.input-suffix {
+    position: absolute;
+    right: 10px;
+    font-size: 14px;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.readonly-bg {
+    background-color: #f8fafc !important;
+    cursor: default;
+}
+
+/* Action Area */
+.button-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.btn-save {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-save:hover {
+    background-color: #1e40af;
+}
+
+.btn-save:active {
+    transform: scale(0.98);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .photo-form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+    }
+    
+    .button-area {
+        justify-content: stretch;
+    }
+    
+    .btn-save {
+        width: 100%;
+    }
+}
+
