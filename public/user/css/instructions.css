@@ -1,0 +1,166 @@
+body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: #f8f9ff;
+
+        }
+
+
+        /* ==================================================
+           INSTRUCTION CONTENT
+        ================================================== */
+
+        .instruction-content {
+
+            display: none;
+
+            animation: slideIn .4s ease;
+
+        }
+
+
+        .instruction-content.active {
+
+            display: block;
+
+        }
+
+
+        @keyframes slideIn {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateX(30px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateX(0);
+
+            }
+
+        }
+
+
+        /* ==================================================
+           ACTIVE TAB
+        ================================================== */
+
+        .active-tab {
+
+            background: #0ea5e9;
+
+            color: white;
+
+        }
+
+
+        /* ==================================================
+           DATABASE / MOCK HTML CONTENT
+        ================================================== */
+
+        .instruction-data h1 {
+
+            font-size: 2rem;
+
+            font-weight: 700;
+
+            margin-top: 1.5rem;
+
+            margin-bottom: 1rem;
+
+            color: #0369a1;
+
+        }
+
+
+        .instruction-data h2 {
+
+            font-size: 1.75rem;
+
+            font-weight: 700;
+
+            margin-top: 1.5rem;
+
+            margin-bottom: 1rem;
+
+            color: #0369a1;
+
+        }
+
+
+        .instruction-data h3 {
+
+            font-size: 1.5rem;
+
+            font-weight: 700;
+
+            margin-top: 1.5rem;
+
+            margin-bottom: 1rem;
+
+            color: #0ea5e9;
+
+        }
+
+
+        .instruction-data ul {
+
+            list-style-type: disc;
+
+            padding-left: 2rem;
+
+            margin-top: 1rem;
+
+            margin-bottom: 1.5rem;
+
+        }
+
+
+        .instruction-data ol {
+
+            list-style-type: decimal;
+
+            padding-left: 2rem;
+
+            margin-top: 1rem;
+
+            margin-bottom: 1.5rem;
+
+        }
+
+
+        .instruction-data li {
+
+            margin-bottom: 1rem;
+
+            line-height: 1.7;
+
+        }
+
+
+        .instruction-data p {
+
+            margin-bottom: 1rem;
+
+            line-height: 1.7;
+
+        }
+
+
+/* ==================================================
+   INSTRUCTION PAGE INNER HEADINGS
+================================================== */
+
+.instruction-title {
+    text-decoration-line: underline !important;
+    text-decoration-style: solid !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 6px !important;
+}

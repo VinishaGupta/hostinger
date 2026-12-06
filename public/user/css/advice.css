@@ -1,0 +1,254 @@
+/* ==========================================================
+        HOSPITAL ADVICE PAGE
+========================================================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8f9ff;
+    margin: 0;
+}
+
+
+/* ==========================================================
+        MAIN CONTAINER
+========================================================== */
+
+.advice-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+
+
+/* ==========================================================
+        PAGE HEADING
+========================================================== */
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-heading h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #1d4ed8;
+    margin: 0;
+}
+
+.page-heading p {
+    color: #6b7280;
+    font-size: 20px;
+    margin-top: 12px;
+}
+
+
+/* ==========================================================
+        LANGUAGE TABS
+========================================================== */
+
+.language-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.language-btn {
+    padding: 12px 32px;
+    border-radius: 16px;
+    border: 2px solid #0ea5e9;
+    background: white;
+    color: #0ea5e9;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-btn:hover {
+    background: #0ea5e9;
+    color: white;
+}
+
+
+/* ACTIVE LANGUAGE */
+
+.language-btn.active {
+    background: #0ea5e9;
+    color: white;
+}
+
+
+/* ==========================================================
+        ADVICE CARD
+========================================================== */
+
+.advice-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+}
+
+
+/* ==========================================================
+        LANGUAGE CONTENT
+========================================================== */
+
+.advice-content {
+    display: none;
+    animation: slideIn 0.4s ease;
+}
+
+.advice-content.active {
+    display: block;
+}
+
+
+@keyframes slideIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* ==========================================================
+        LANGUAGE TITLES
+========================================================== */
+
+.english-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0ea5e9;
+    margin-bottom: 32px;
+}
+
+.hindi-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-bottom: 32px;
+}
+
+.regional-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #9333ea;
+    margin-bottom: 32px;
+}
+
+
+/* ==========================================================
+        ADVICE SECTIONS
+========================================================== */
+
+.advice-section {
+    margin-bottom: 32px;
+}
+
+.advice-section h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 16px;
+}
+
+
+/* ==========================================================
+        ADVICE LIST
+========================================================== */
+
+.advice-section ul {
+    list-style-type: disc;
+    padding-left: 28px;
+    margin: 0;
+}
+
+.advice-section li {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #374151;
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================================
+        RESPONSIVE
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .advice-page {
+        padding: 30px 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 36px;
+    }
+
+    .page-heading p {
+        font-size: 17px;
+    }
+
+    .advice-card {
+        padding: 25px;
+    }
+
+    .language-btn {
+        padding: 10px 22px;
+        font-size: 16px;
+    }
+
+    .english-title,
+    .hindi-title,
+    .regional-title {
+        font-size: 25px;
+    }
+
+    .advice-section h3 {
+        font-size: 20px;
+    }
+
+    .advice-section li {
+        font-size: 16px;
+    }
+
+}
+
+/* ==================================================
+   ADVICE PAGE HEADINGS
+================================================== */
+
+.english-title,
+.hindi-title,
+.regional-title {
+
+    text-decoration: underline;
+
+    text-underline-offset: 6px;
+
+}
+
+
+/* ==================================================
+   ADVICE PAGE INNER HEADINGS
+================================================== */
+
+.english-title,
+.hindi-title,
+.regional-title {
+    text-decoration-line: underline !important;
+    text-decoration-style: solid !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 6px !important;
+}
