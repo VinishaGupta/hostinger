@@ -1,5 +1,5 @@
 <?php
-// Sequence: OPD, IPD, ICU (before adding)
+
 /*
 |--------------------------------------------------------------------------
 | HEALTH HUB - INDEX PAGE
