@@ -48,7 +48,8 @@ $outlineBlueButtons = [
 </head>
 
     <link rel="canonical" href="http://index.html" />
-    <link rel="shortcut icon" href="assets/media/logos/favicon.ico" />
+    <link rel="shortcut icon" href="/livtara-logo.jpeg" />
+    
     <!--begin::Fonts(mandatory for all pages)-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
     <!--end::Fonts-->
@@ -124,7 +125,12 @@ $outlineBlueButtons = [
 
             <!-- main content -->
 <div class="text-center jumbo mt-10" id="home">
-    <h1 class="fw-bolder fs-5hx my-5" style="color: #20B34B;">LivTara</h1>
+    <img
+        src="image/livtara.png"
+        alt="LivTara"
+        class="my-5 mx-auto d-block"
+        style="max-height: 190px; width: auto; max-width: 90%; object-fit: contain;"
+    >
                 <small class="m-5">
                     <!-- <marquee behavior="" direction=""> -->
                     Indias largest service industry that caters to Indias daily needs, cherishes the sentiments of
