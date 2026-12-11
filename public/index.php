@@ -2,13 +2,13 @@
 
 include 'db/dbcon.php';
 session_start();
-// 
+
 $outlineBlueButtons = [
-    ["label" => "Button 1", "href" => "javascript:void(0);"],
-    ["label" => "Button 2", "href" => "javascript:void(0);"],
+    ["label" => "Why Online OPD Booking?", "href" => "javascript:void(0);"],
+    ["label" => "Medical Disclaimer", "href" => "javascript:void(0);"],
     ["label" => "Button 3", "href" => "javascript:void(0);"],
-    ["label" => "Button 4", "href" => "javascript:void(0);"],
-    ["label" => "Button 5", "href" => "javascript:void(0);"],
+    ["label" => "Dear Patient/User", "href" => "javascript:void(0);"],
+    ["label" => "Are you Doctor?", "href" => "javascript:void(0);"],
     ["label" => "Button 6", "href" => "javascript:void(0);"],
 ];
 ?>
@@ -17,18 +17,36 @@ $outlineBlueButtons = [
 <!--begin::Head-->
 
 <head>
-    <title>LivTara</title>
+
+<head>
+    <title>LivTara | Hospital & Healthcare Management System</title>
+
     <meta charset="utf-8" />
+
     <meta name="description"
-        content="The most advanced Bootstrap 5 Admin Theme with 40 unique prebuilt layouts on Themeforest trusted by 100,000 beginners and professionals. Multi-demo, Dark Mode, RTL support and complete React, Angular, Vue, Asp.Net Core, Rails, Spring, Blazor, Django, Express.js, Node.js, Flask, Symfony & Laravel versions. Grab your copy now and get life-time updates for free." />
+        content="LivTara is an integrated Hospital and Healthcare Management System designed to simplify hospital administration, OPD appointments, IPD management, doctor scheduling, patient records, staff management, reception operations, ICU, NICU, diagnostics and healthcare services." />
+
     <meta name="keywords"
-        content="metronic, bootstrap, bootstrap 5, angular, VueJs, React, Asp.Net Core, Rails, Spring, Blazor, Django, Express.js, Node.js, Flask, Symfony & Laravel starter kits, admin themes, web design, figma, web development, free templates, free admin themes, bootstrap theme, bootstrap template, bootstrap dashboard, bootstrap dak mode, bootstrap button, bootstrap datepicker, bootstrap timepicker, fullcalendar, datatables, flaticon" />
+        content="LivTara, Hospital Management System, Healthcare Management System, Hospital Administration, OPD Management, IPD Management, ICU Management, NICU Management, Doctor Management, Doctor Appointment Booking, Patient Management, Patient Registration, Reception Management, Hospital Staff Management, Medical Firm Management, Healthcare Services, Diagnostic Services, Pharmacy Management, Blood Bank, Ambulance Services, Hospital Room Management, Clinic Management, Healthcare Administration, Medical Systems" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="Metronic - The World's #1 Selling Bootstrap Admin Template by KeenThemes" />
-    <meta property="og:url" content="https://keenthemes.com/metronic" />
-    <meta property="og:site_name" content="Metronic by Keenthemes" />
+
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content="website" />
+
+    <meta property="og:title"
+        content="LivTara | Integrated Hospital & Healthcare Management System" />
+
+    <meta property="og:description"
+        content="Manage hospital operations efficiently with LivTara. Explore OPD and IPD management, doctor appointments, patient records, hospital staff, reception, ICU, NICU and healthcare services." />
+
+    <meta property="og:url"
+        content="https://livtara.in/index.php" />
+
+    <meta property="og:site_name" content="LivTara" />
+
+</head>
+
     <link rel="canonical" href="http://index.html" />
     <link rel="shortcut icon" href="assets/media/logos/favicon.ico" />
     <!--begin::Fonts(mandatory for all pages)-->
@@ -295,12 +313,22 @@ $outlineBlueButtons = [
 }
 
 /* Soft Mint-Green Pill Buttons Above Specialized Categories */
+/* 3 Buttons Up, 3 Buttons Down Above Specialized Categories */
 .livtara-outline-blue-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 36px;
 }
+
+@media (max-width: 767.98px) {
+    .livtara-outline-blue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+}
+
 .livtara-outline-blue-btn {
     display: inline-flex;
     align-items: center;
